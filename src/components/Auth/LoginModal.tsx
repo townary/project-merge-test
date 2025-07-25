@@ -1,16 +1,23 @@
 import { useState } from "react";
 import TextInput from "../UI/TextInput";
-import PrimaryButton from "../UI/PrimaryButton";
 
 export default function LoginModal() {
   const [isOpen, setIsOpen] = useState(true);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [captchaChecked, setCaptchaChecked] = useState(false);
+
+  const isFormValid = email && password && captchaChecked;
 
   return (
     <>
       {isOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50">
-          <div className="bg-white w-[567px] rounded-[24px] shadow-[8px_4px_20px_5px_rgba(0,0,0,0.03)] p-8 relative">
-            {/* Close button */}
+        <div
+          className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50"
+          style={{ fontFamily: "Poppins, sans-serif" }}
+        >
+          <div className="bg-white w-[558px] rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
+            {/* Close Button */}
             <button
               className="absolute top-4 right-4 text-xl font-bold"
               onClick={() => setIsOpen(false)}
@@ -19,18 +26,55 @@ export default function LoginModal() {
             </button>
 
             {/* Title */}
-            <h2 className="text-[18px] text-[#333] font-medium text-center mb-6">
+            <h2 className="text-[24px] text-[#333] font-medium text-center mb-6">
               Log in
             </h2>
 
-            <form className="flex flex-col gap-4 items-stretch">
+            {/* Social Icons & Sign-up */}
+            <div className="flex justify-between items-center mb-6">
+              <div className="flex gap-3">
+                <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+                  <img
+                    src="https://www.svgrepo.com/show/475656/google-color.svg"
+                    alt="Google"
+                    className="w-5 h-5"
+                  />
+                </button>
+                <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+                  <img
+                    src="https://www.svgrepo.com/show/512120/facebook.svg"
+                    alt="Facebook"
+                    className="w-5 h-5"
+                  />
+                </button>
+              </div>
+              <p className="text-sm text-gray-600">
+                Don’t have an account?{" "}
+                <button className="text-blue-500 underline">Sign up</button>
+              </p>
+            </div>
+
+            <form className="flex flex-col gap-4">
+              {/* Email */}
+              <label className="text-[16px] text-gray-700">Email address</label>
               <TextInput
                 type="email"
-                placeholder="Email address or user name"
+                placeholder=""
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
-              <TextInput type="password" placeholder="Password" />
 
-              <div className="flex justify-between items-center text-sm text-gray-600">
+              {/* Password */}
+              <label className="text-[16px] text-gray-700">Password</label>
+              <TextInput
+                type="password"
+                placeholder=""
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+
+              {/* Remember + Forgot */}
+              <div className="flex justify-between items-center text-[16px] text-gray-600">
                 <label className="flex items-center gap-2">
                   <input type="checkbox" className="accent-black" />
                   Remember me
@@ -40,38 +84,53 @@ export default function LoginModal() {
                 </a>
               </div>
 
-              <PrimaryButton type="submit">Log in</PrimaryButton>
+              {/* Captcha + Login Row */}
+<div className="flex justify-between items-center mt-4">
+  {/* Captcha box */}
+  <label
+    className="flex items-center gap-2 border border-gray-300 rounded-[12px] cursor-pointer"
+    style={{
+      width: "249px",
+      padding: "24px 11px",
+    }}
+  >
+    <input
+      type="checkbox"
+      checked={captchaChecked}
+      onChange={(e) => setCaptchaChecked(e.target.checked)}
+      className="w-4 h-4"
+    />
+    <span className="flex items-center gap-1 text-gray-700">
+      I’m not a robot
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/0/0a/RecaptchaLogo.png"
+        alt="captcha"
+        className="w-5 h-5"
+      />
+    </span>
+  </label>
 
-              {/* Divider */}
-              <div className="flex items-center gap-2 mt-4">
-                <hr className="flex-grow border-gray-300" />
-                <span className="text-gray-500 text-sm">OR</span>
-                <hr className="flex-grow border-gray-300" />
-              </div>
+  {/* Login Button */}
+  <button
+    type="submit"
+    disabled={!isFormValid}
+    className={`flex justify-center items-center text-white font-medium rounded-[12px] ${
+      isFormValid
+        ? "bg-[#111] hover:bg-black"
+        : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
+    }`}
+    style={{
+      width: "100px",
+      height: "50px",
+      padding: "12.5px 26.5px 13.5px 26.5px",
+    }}
+  >
+    Log in
+  </button>
+</div>
 
-              {/* Social logins */}
-              <button className="flex items-center justify-center gap-2 border border-gray-300 rounded-full py-3">
-                <img
-                  src="https://www.svgrepo.com/show/475656/google-color.svg"
-                  alt="Google"
-                  className="w-5 h-5"
-                />
-                Continue with Google
-              </button>
 
-              <button className="flex items-center justify-center gap-2 border border-gray-300 rounded-full py-3">
-                <img
-                  src="https://www.svgrepo.com/show/512120/facebook.svg"
-                  alt="Facebook"
-                  className="w-5 h-5"
-                />
-                Continue with Facebook
-              </button>
-
-              <div className="text-center mt-4 text-sm text-gray-600">
-                Don’t have an account?{" "}
-                <button className="underline font-medium">Sign up</button>
-              </div>
+              
             </form>
           </div>
         </div>

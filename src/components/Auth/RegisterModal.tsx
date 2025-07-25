@@ -30,7 +30,28 @@ export default function RegisterModal() {
                 <TextInput placeholder="Last name" className="w-full" />
               </div>
 
+              {/* Email */}
               <TextInput type="email" placeholder="Email address" />
+
+              {/* County & Date of Birth */}
+              <div className="flex gap-4">
+                {/* County Dropdown */}
+                <select className="p-3 border border-gray-300 rounded text-gray-600 w-1/2">
+                  <option value="">Choose Your County</option>
+                  <option value="Dubois">Dubois</option>
+                  <option value="Orange">Orange</option>
+                  <option value="Perry">Perry</option>
+                  <option value="Spencer">Spencer</option>
+                  <option value="Crawford">Crawford</option>
+                </select>
+
+                {/* Date Picker */}
+                <input
+                  type="date"
+                  className="p-3 border border-gray-300 rounded text-gray-600 w-1/2"
+                  placeholder="MM/DD/YYYY"
+                />
+              </div>
 
               {/* Passwords */}
               <div className="flex gap-4">
@@ -44,7 +65,9 @@ export default function RegisterModal() {
 
               {/* Gender */}
               <div>
-                <p className="text-sm text-gray-500 mb-1">What's your gender? <span className="italic text-gray-400">(optional)</span></p>
+                <p className="text-sm text-gray-500 mb-1">
+                  What's your gender? <span className="italic text-gray-400">(optional)</span>
+                </p>
                 <div className="flex gap-4 text-sm text-gray-700">
                   <label className="flex items-center gap-1">
                     <input type="radio" name="gender" value="female" />
