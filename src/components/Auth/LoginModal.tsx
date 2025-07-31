@@ -3,11 +3,49 @@ import TextInput from "../UI/TextInput";
 
 export default function LoginModal() {
   const [isOpen, setIsOpen] = useState(true);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [captchaChecked, setCaptchaChecked] = useState(false);
 
-  const isFormValid = email && password && captchaChecked;
+  const [emailError, setEmailError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+
+  const validateEmail = (value: string) => {
+    if (!value) return "Email is required";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(value) ? "" : "Enter a valid email address";
+  };
+
+  const validatePassword = (value: string) => {
+    if (!value) return "Password is required";
+    return "";
+  };
+
+  const handleEmailBlur = () => {
+    setEmailError(validateEmail(email));
+  };
+
+  const handlePasswordBlur = () => {
+    setPasswordError(validatePassword(password));
+  };
+
+  const isFormValid =
+    !validateEmail(email) && !validatePassword(password) && captchaChecked;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const emailErr = validateEmail(email);
+    const passwordErr = validatePassword(password);
+
+    setEmailError(emailErr);
+    setPasswordError(passwordErr);
+
+    if (!emailErr && !passwordErr && captchaChecked) {
+      alert("Login submitted successfully!");
+      // Here you would call your login API
+    }
+  };
 
   return (
     <>
@@ -54,24 +92,32 @@ export default function LoginModal() {
               </p>
             </div>
 
-            <form className="flex flex-col gap-4">
+            <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
               {/* Email */}
-              <label className="text-[16px] text-gray-700">Email address</label>
+              <label className="text-[16px] text-gray-700">Email address*</label>
               <TextInput
                 type="email"
                 placeholder=""
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                onBlur={handleEmailBlur}
               />
+              {emailError && (
+                <p className="text-red-500 text-sm -mt-2">{emailError}</p>
+              )}
 
               {/* Password */}
-              <label className="text-[16px] text-gray-700">Password</label>
+              <label className="text-[16px] text-gray-700">Password*</label>
               <TextInput
                 type="password"
                 placeholder=""
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                onBlur={handlePasswordBlur}
               />
+              {passwordError && (
+                <p className="text-red-500 text-sm -mt-2">{passwordError}</p>
+              )}
 
               {/* Remember + Forgot */}
               <div className="flex justify-between items-center text-[16px] text-gray-600">
@@ -84,53 +130,48 @@ export default function LoginModal() {
                 </a>
               </div>
 
-              {/* Captcha + Login Row */}
-<div className="flex justify-between items-center mt-4">
-  {/* Captcha box */}
-  <label
-    className="flex items-center gap-2 border border-gray-300 rounded-[12px] cursor-pointer"
-    style={{
-      width: "249px",
-      padding: "24px 11px",
-    }}
-  >
-    <input
-      type="checkbox"
-      checked={captchaChecked}
-      onChange={(e) => setCaptchaChecked(e.target.checked)}
-      className="w-4 h-4"
-    />
-    <span className="flex items-center gap-1 text-gray-700">
-      I’m not a robot
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/0/0a/RecaptchaLogo.png"
-        alt="captcha"
-        className="w-5 h-5"
-      />
-    </span>
-  </label>
+              {/* Captcha + Login Button */}
+              <div className="flex justify-between items-center mt-4">
+                <label
+                  className="flex items-center gap-2 border border-gray-300 rounded-[12px] cursor-pointer"
+                  style={{
+                    width: "249px",
+                    padding: "24px 11px",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={captchaChecked}
+                    onChange={(e) => setCaptchaChecked(e.target.checked)}
+                    className="w-4 h-4"
+                  />
+                  <span className="flex items-center gap-1 text-gray-700">
+                    I’m not a robot
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/0/0a/RecaptchaLogo.png"
+                      alt="captcha"
+                      className="w-5 h-5"
+                    />
+                  </span>
+                </label>
 
-  {/* Login Button */}
-  <button
-    type="submit"
-    disabled={!isFormValid}
-    className={`flex justify-center items-center text-white font-medium rounded-[12px] ${
-      isFormValid
-        ? "bg-[#111] hover:bg-black"
-        : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
-    }`}
-    style={{
-      width: "100px",
-      height: "50px",
-      padding: "12.5px 26.5px 13.5px 26.5px",
-    }}
-  >
-    Log in
-  </button>
-</div>
-
-
-              
+                <button
+                  type="submit"
+                  disabled={!isFormValid}
+                  className={`flex justify-center items-center text-white font-medium rounded-[12px] ${
+                    isFormValid
+                      ? "bg-[#111] hover:bg-black"
+                      : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
+                  }`}
+                  style={{
+                    width: "100px",
+                    height: "50px",
+                    padding: "12.5px 26.5px 13.5px 26.5px",
+                  }}
+                >
+                  Log in
+                </button>
+              </div>
             </form>
           </div>
         </div>
