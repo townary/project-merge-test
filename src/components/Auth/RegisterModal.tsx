@@ -3,68 +3,97 @@ import DatePicker from "react-datepicker";
 import TextInput from "../UI/TextInput";
 import StepIndicator from "../UI/StepIndicator";
 
-
 export default function RegisterModal() {
   const [isOpen, setIsOpen] = useState(true);
   const [step, setStep] = useState(1);
 
-  // Step 1 fields
+  // -------- Step 1 fields --------
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [captchaChecked, setCaptchaChecked] = useState(false);
+  const [emailError, setEmailError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
 
-  // Step 2 fields
-  const [profileURL, setProfileURL] = useState("");
+  // -------- Step 2 fields --------
+  const [profileUsername, setProfileUsername] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [gender, setGender] = useState("");
   const [dob, setDob] = useState<Date | null>(null);
+  const [profileError, setProfileError] = useState("");
+  const genders = ["Male", "Female", "Non Binary", "Prefer Not to Say"];
   const [genderDropdownOpen, setGenderDropdownOpen] = useState(false);
 
-  // Step 3 fields
-const [county, setCounty] = useState("");
-const [city, setCity] = useState("");
-const [selectedBusinesses, setSelectedBusinesses] = useState<string[]>([]);
+  // -------- Step 3 fields --------
+  const [county, setCounty] = useState("");
+  const [city, setCity] = useState("");
+  const [selectedBusinesses, setSelectedBusinesses] = useState<string[]>([]);
+  const businesses = [
+    { id: "b1", name: "Business Name", description: "Detailed description of what this business is and..." },
+    { id: "b2", name: "Business Name", description: "Detailed description of what this business is and..." },
+    { id: "b3", name: "Business Name", description: "Detailed description of what this business is and..." },
+  ];
 
-const businesses = [
-  { id: "b1", name: "Business Name", description: "Detailed description of what this business is and..." },
-  { id: "b2", name: "Business Name", description: "Detailed description of what this business is and..." },
-  { id: "b3", name: "Business Name", description: "Detailed description of what this business is and..." },
-  { id: "b4", name: "Business Name", description: "Detailed description of what this business is and..." },
-  { id: "b5", name: "Business Name", description: "Detailed description of what this business is and..." },
-];
-
-const toggleBusinessSelection = (id: string) => {
-  setSelectedBusinesses((prev) =>
-    prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id]
-  );
-};
-
-const isStep3Valid = county && city && selectedBusinesses.length > 0;
-
-
-  const genders = ["Male", "Female", "Non Binary", "Prefer Not to Say"];
-
-  const isStep1Valid =
-    email && password && confirmPassword && captchaChecked;
-
-  const isStep2Valid =
-    profileURL && firstName && lastName && gender && dob;
-
-  const handleGenderSelect = (value: string) => {
-    setGender(value);
-    setGenderDropdownOpen(false);
+  // -------- Validation Logic --------
+  const validateEmail = (value: string) => {
+    if (!value) return "Email is required";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(value) ? "" : "Enter a valid email address";
   };
 
-const handleNext = () => {
-  if (step === 1 && isStep1Valid) setStep(2);
-  else if (step === 2 && isStep2Valid) setStep(3);
-  else if (step === 3 && isStep3Valid) {
-    alert("Registration complete!");
-  }
-};
+  const validatePassword = (value: string) => {
+    if (!value) return "Password is required";
+    if (value.length < 8) return "Password must be at least 8 characters";
+    return "";
+  };
 
+  const validateConfirmPassword = (value: string) => {
+    if (!value) return "Please confirm your password";
+    if (value !== password) return "Passwords do not match";
+    return "";
+  };
+
+  const validateProfileUsername = (value: string) => {
+    if (!value) return "Profile username is required";
+    const usernameRegex = /^[A-Za-z0-9_]+$/;
+    return usernameRegex.test(value)
+      ? ""
+      : "Use only letters, numbers, and underscores.";
+  };
+
+  const isStep1Valid =
+    !validateEmail(email) &&
+    !validatePassword(password) &&
+    !validateConfirmPassword(confirmPassword) &&
+    captchaChecked;
+
+  const isStep2Valid =
+    !validateProfileUsername(profileUsername) &&
+    firstName &&
+    lastName &&
+    gender &&
+    dob;
+
+  const isStep3Valid =
+    county && city && selectedBusinesses.length > 0;
+
+  const toggleBusinessSelection = (id: string) => {
+    setSelectedBusinesses((prev) =>
+      prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id]
+    );
+  };
+
+  const handleNext = () => {
+    if (step === 1 && isStep1Valid) {
+      setStep(2);
+    } else if (step === 2 && isStep2Valid) {
+      setStep(3);
+    } else if (step === 3 && isStep3Valid) {
+      alert("Registration complete!");
+    }
+  };
 
   return (
     <>
@@ -73,7 +102,7 @@ const handleNext = () => {
           className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50"
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
-          <div className="bg-white w-[558px] rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
+          <div className="bg-white w-[558px] max-h-[95vh] overflow-y-auto rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
             {/* Close Button */}
             <button
               className="absolute top-4 right-4 text-xl font-bold"
@@ -85,37 +114,37 @@ const handleNext = () => {
             <h2 className="text-[24px] text-[#333] font-medium text-center mb-6">
               Sign up now
             </h2>
-
             <StepIndicator currentStep={step} />
 
-
-
-            {/* Step 1 */}
+            {/* ---------------- STEP 1 ---------------- */}
             {step === 1 && (
               <form className="flex flex-col gap-4">
+
                 {/* Social Icons + Login */}
-                <div className="flex justify-between items-center mb-4">
-                  <div className="flex gap-3">
-                    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-                      <img
-                        src="https://www.svgrepo.com/show/475656/google-color.svg"
-                        alt="Google"
-                        className="w-5 h-5"
-                      />
-                    </button>
-                    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-                      <img
-                        src="https://www.svgrepo.com/show/512120/facebook.svg"
-                        alt="Facebook"
-                        className="w-5 h-5"
-                      />
-                    </button>
-                  </div>
-                  <p className="text-sm text-gray-600">
-                    Already have an account?{" "}
-                    <button className="text-blue-500 underline">Log in</button>
-                  </p>
-                </div>
+<div className="flex justify-between items-center mb-4">
+  <div className="flex gap-3">
+    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+      <img
+        src="https://www.svgrepo.com/show/475656/google-color.svg"
+        alt="Google"
+        className="w-5 h-5"
+      />
+    </button>
+    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+      <img
+        src="https://www.svgrepo.com/show/512120/facebook.svg"
+        alt="Facebook"
+        className="w-5 h-5"
+      />
+    </button>
+  </div>
+  <p className="text-sm text-gray-600">
+    Already have an account?{" "}
+    <button className="text-blue-500 underline">Log in</button>
+  </p>
+</div>
+
+
 
                 {/* Email */}
                 <label className="text-[16px] text-gray-700">Email address*</label>
@@ -123,45 +152,42 @@ const handleNext = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onBlur={() => setEmailError(validateEmail(email))}
                   placeholder=""
                 />
+                {emailError && <p className="text-red-500 text-sm -mt-2">{emailError}</p>}
 
-                {/* Passwords */}
-                <div className="flex gap-4">
-                  <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">Password*</label>
-                    <TextInput
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder=""
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">
-                      Confirm Password*
-                    </label>
-                    <TextInput
-                      type="password"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder=""
-                    />
-                  </div>
-                </div>
+                {/* Password */}
+                <label className="text-[16px] text-gray-700">Password*</label>
+                <TextInput
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onBlur={() => setPasswordError(validatePassword(password))}
+                  placeholder=""
+                />
+                {passwordError && <p className="text-red-500 text-sm -mt-2">{passwordError}</p>}
 
-                <p className="text-sm text-gray-500">
-                  Use 8 or more characters with a mix of letters, numbers & symbols
-                </p>
+                {/* Confirm Password */}
+                <label className="text-[16px] text-gray-700">Confirm Password*</label>
+                <TextInput
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  onBlur={() =>
+                    setConfirmPasswordError(validateConfirmPassword(confirmPassword))
+                  }
+                  placeholder=""
+                />
+                {confirmPasswordError && (
+                  <p className="text-red-500 text-sm -mt-2">{confirmPasswordError}</p>
+                )}
 
                 {/* Captcha + Next */}
                 <div className="flex justify-between items-center mt-4">
                   <label
                     className="flex items-center gap-2 border border-gray-300 rounded-[12px] cursor-pointer"
-                    style={{
-                      width: "249px",
-                      padding: "24px 11px",
-                    }}
+                    style={{ width: "249px", padding: "24px 11px" }}
                   >
                     <input
                       type="checkbox"
@@ -188,11 +214,7 @@ const handleNext = () => {
                         ? "bg-[#111] hover:bg-black"
                         : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
                     }`}
-                    style={{
-                      width: "100px",
-                      height: "50px",
-                      padding: "12.5px 26.5px 13.5px 26.5px",
-                    }}
+                    style={{ width: "100px", height: "50px" }}
                   >
                     Next
                   </button>
@@ -200,22 +222,31 @@ const handleNext = () => {
               </form>
             )}
 
-            {/* Step 2 */}
+            {/* ---------------- STEP 2 ---------------- */}
             {step === 2 && (
               <form className="flex flex-col gap-4">
                 {/* Profile URL */}
                 <label className="text-[16px] text-gray-700">
                   Create the URL for your profile*
                 </label>
-                <TextInput
-                  value={profileURL}
-                  onChange={(e) => setProfileURL(e.target.value)}
-                  placeholder="https://duboiscounty.info/[yourname]"
-                />
-                <p className="text-sm text-red-500">
-                  Use only letters, numbers, and underscores. No spaces, dots, or
-                  special characters.
-                </p>
+                <div className="flex">
+                  <span className="p-3 border border-r-0 border-gray-300 rounded-l bg-gray-100 text-gray-600 text-sm whitespace-nowrap">
+                    https://duboiscounty.info/
+                  </span>
+                  <TextInput
+                    value={profileUsername}
+                    onChange={(e) => {
+                      setProfileUsername(e.target.value);
+                      setProfileError(validateProfileUsername(e.target.value));
+                    }}
+                    onBlur={() => setProfileError(validateProfileUsername(profileUsername))}
+                    placeholder="yourname"
+                    className="rounded-l-none"
+                  />
+                </div>
+                {profileError && (
+                  <p className="text-red-500 text-sm -mt-2">{profileError}</p>
+                )}
 
                 {/* Names */}
                 <div className="flex gap-4">
@@ -237,7 +268,7 @@ const handleNext = () => {
                   </div>
                 </div>
 
-                {/* Gender Dropdown & Date Picker */}
+                {/* Gender & DOB */}
                 <div className="flex gap-4 relative">
                   {/* Custom Gender Dropdown */}
                   <div className="flex-1 relative">
@@ -256,7 +287,10 @@ const handleNext = () => {
                             className={`p-3 hover:bg-gray-100 cursor-pointer rounded ${
                               gender === g ? "bg-gray-100" : ""
                             }`}
-                            onClick={() => handleGenderSelect(g)}
+                            onClick={() => {
+                              setGender(g);
+                              setGenderDropdownOpen(false);
+                            }}
                           >
                             {g}
                           </div>
@@ -278,28 +312,16 @@ const handleNext = () => {
                   </div>
                 </div>
 
-
-
-
                 {/* Next Button */}
                 <div className="flex justify-between mt-4">
-
-                        <button
-        type="button"
-        onClick={() => setStep(1)}
-        className="flex justify-center items-center text-black border border-black font-medium rounded-[12px] hover:bg-gray-100"
-        style={{
-          width: "100px",
-          height: "50px",
-          padding: "12.5px 26.5px 13.5px 26.5px",
-        }}
-      >
-        Back
-      </button>
-
-
-
-
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="flex justify-center items-center text-black border border-black font-medium rounded-[12px] hover:bg-gray-100"
+                    style={{ width: "100px", height: "50px" }}
+                  >
+                    Back
+                  </button>
                   <button
                     type="button"
                     onClick={handleNext}
@@ -309,11 +331,7 @@ const handleNext = () => {
                         ? "bg-[#111] hover:bg-black"
                         : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
                     }`}
-                    style={{
-                      width: "100px",
-                      height: "50px",
-                      padding: "12.5px 26.5px 13.5px 26.5px",
-                    }}
+                    style={{ width: "100px", height: "50px" }}
                   >
                     Next
                   </button>
@@ -321,97 +339,86 @@ const handleNext = () => {
               </form>
             )}
 
-            {/* Step 3 */}
-{step === 3 && (
-  <form className="flex flex-col gap-4 max-h-[600px]">
-    {/* County & City Fields */}
-    <div className="flex gap-4">
-      <div className="flex-1">
-        <label className="text-[16px] text-gray-700">Choose Your County</label>
-        <TextInput
-          value={county}
-          onChange={(e) => setCounty(e.target.value)}
-          placeholder="Dubois County"
-        />
-      </div>
-      <div className="flex-1">
-        <label className="text-[16px] text-gray-700">Choose Your City</label>
-        <TextInput
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          placeholder="Bloomington"
-        />
-      </div>
-    </div>
+            {/* ---------------- STEP 3 ---------------- */}
+            {step === 3 && (
+              <form className="flex flex-col gap-4 max-h-[600px]">
+                {/* County & City Fields */}
+                <div className="flex gap-4">
+                  <div className="flex-1">
+                    <label className="text-[16px] text-gray-700">Choose Your County</label>
+                    <TextInput
+                      value={county}
+                      onChange={(e) => setCounty(e.target.value)}
+                      placeholder="Dubois County"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="text-[16px] text-gray-700">Choose Your City</label>
+                    <TextInput
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="Bloomington"
+                    />
+                  </div>
+                </div>
 
-    {/* Business List */}
-    <div className="flex flex-col gap-3 overflow-y-auto max-h-[300px] p-2 border border-gray-200 rounded">
-      {businesses.map((biz) => (
-        <div
-          key={biz.id}
-          className="flex justify-between items-center p-3 bg-gray-50 rounded border border-gray-200"
-        >
-          <div className="flex gap-3 items-center">
-            <div className="w-12 h-12 bg-gray-300 rounded"></div>
-            <div>
-              <p className="font-semibold text-gray-800">{biz.name}</p>
-              <p className="text-sm text-gray-600">
-                {biz.description} <span className="text-blue-500 cursor-pointer">more</span>
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => toggleBusinessSelection(biz.id)}
-            className={`w-6 h-6 flex items-center justify-center rounded-full border ${
-              selectedBusinesses.includes(biz.id)
-                ? "bg-black text-white"
-                : "bg-gray-200 text-gray-500"
-            }`}
-          >
-            {selectedBusinesses.includes(biz.id) ? "✓" : "+"}
-          </button>
-        </div>
-      ))}
-    </div>
+                {/* Business List */}
+                <div className="flex flex-col gap-3 overflow-y-auto max-h-[300px] p-2 border border-gray-200 rounded">
+                  {businesses.map((biz) => (
+                    <div
+                      key={biz.id}
+                      className="flex justify-between items-center p-3 bg-gray-50 rounded border border-gray-200"
+                    >
+                      <div className="flex gap-3 items-center">
+                        <div className="w-12 h-12 bg-gray-300 rounded"></div>
+                        <div>
+                          <p className="font-semibold text-gray-800">{biz.name}</p>
+                          <p className="text-sm text-gray-600">
+                            {biz.description}{" "}
+                            <span className="text-blue-500 cursor-pointer">more</span>
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => toggleBusinessSelection(biz.id)}
+                        className={`w-6 h-6 flex items-center justify-center rounded-full border ${
+                          selectedBusinesses.includes(biz.id)
+                            ? "bg-black text-white"
+                            : "bg-gray-200 text-gray-500"
+                        }`}
+                      >
+                        {selectedBusinesses.includes(biz.id) ? "✓" : "+"}
+                      </button>
+                    </div>
+                  ))}
+                </div>
 
-    {/* Back & Submit Buttons */}
-    <div className="flex justify-between mt-4">
-      <button
-        type="button"
-        onClick={() => setStep(2)}
-        className="flex justify-center items-center text-black border border-black font-medium rounded-[12px] hover:bg-gray-100"
-        style={{
-          width: "100px",
-          height: "50px",
-          padding: "12.5px 26.5px 13.5px 26.5px",
-        }}
-      >
-        Back
-      </button>
-
-      <button
-        type="submit"
-        disabled={!isStep3Valid}
-        className={`flex justify-center items-center text-white font-medium rounded-[12px] ${
-          isStep3Valid
-            ? "bg-[#111] hover:bg-black"
-            : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
-        }`}
-        style={{
-          width: "100px",
-          height: "50px",
-          padding: "12.5px 26.5px 13.5px 26.5px",
-        }}
-      >
-        Submit
-      </button>
-    </div>
-  </form>
-)}
-
-
-
+                {/* Back & Submit Buttons */}
+                <div className="flex justify-between mt-4">
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="flex justify-center items-center text-black border border-black font-medium rounded-[12px] hover:bg-gray-100"
+                    style={{ width: "100px", height: "50px" }}
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!isStep3Valid}
+                    className={`flex justify-center items-center text-white font-medium rounded-[12px] ${
+                      isStep3Valid
+                        ? "bg-[#111] hover:bg-black"
+                        : "bg-[rgba(17,17,17,0.30)] cursor-not-allowed"
+                    }`}
+                    style={{ width: "100px", height: "50px" }}
+                  >
+                    Submit
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       )}
