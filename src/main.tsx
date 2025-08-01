@@ -6,6 +6,7 @@ import { AppSidebar, SIDEBAR_WIDTH, SIDEBAR_COLLAPSED_WIDTH, LEFT_NAV_WIDTH } fr
 import { AddPost } from './components/AddPost'
 import { Post } from './components/Post'
 import { FeaturedContent } from './components/FeaturedContent'
+import { MessagingWidget } from './components/MessagingWidget'
 import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
 
@@ -92,6 +93,7 @@ function MainLayout() {
           </div>
         </main>
       </div>
+      <MessagingWidget />
     </div>
   )
 }
