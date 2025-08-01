@@ -1,107 +1,97 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Filter, Search, Mic } from 'lucide-react'
-import { 
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuCheckboxItem,
-  DropdownMenuGroup
-} from '@/components/animate-ui/radix/dropdown-menu'
+import { Search, Mic, Bell, MessageSquare, Settings } from 'lucide-react'
 import { useState } from 'react'
+import { FilterSheet } from './FilterSheet'
 
-export function Header() {
-  // State for filter options
-  const [feedFilters, setFeedFilters] = useState({
-    videos: false,
-    photos: false,
-    recentPosts: false
-  })
+type SidebarState = 'open' | 'collapsed' | 'closed';
 
-  const handleFilterChange = (filter: keyof typeof feedFilters, checked: boolean) => {
-    setFeedFilters(prev => ({
-      ...prev,
-      [filter]: checked
-    }))
+interface HeaderProps {
+  sidebarState?: SidebarState;
+}
+
+export function Header({ sidebarState = 'open' }: HeaderProps) {
+  const [activeTab, setActiveTab] = useState('for-you')
+
+  // Adjust padding based on sidebar state
+  const getHeaderPadding = () => {
+    switch (sidebarState) {
+      case 'collapsed':
+      case 'closed':
+        return 'px-8'; // More padding when sidebar is collapsed/closed
+      default:
+        return 'px-6'; // Default padding when sidebar is open
+    }
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-16 items-center justify-between px-5 gap-15">
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 antialiased">
+      <div className={`flex h-16 items-center ${getHeaderPadding()}`}>
         
-        
-        {/* Center - Navigation Buttons */}
-        <nav className="flex items-center gap-16 px-20">
-          <Button variant="ghost" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
-            For You
-          </Button>
-          <Button variant="ghost" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-            Following
-          </Button>
-          <Button variant="ghost" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-            Discover
-          </Button>
+        {/* Layout matching the main content grid */}
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 items-center">
           
-          {/* Filter Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="ml-4 text-muted-foreground hover:text-primary transition-colors">
-                <Filter className="h-4 w-4" />
+          {/* Left side - Navigation centered within feed column */}
+          <div className="flex items-center justify-center max-w-2xl w-full">
+            <nav className="flex items-center gap-8">
+              <Button 
+                variant="ghost" 
+                onClick={() => setActiveTab('for-you')}
+                className={`text-sm font-semibold px-4 py-2 rounded-xl transition-smooth antialiased ${
+                  activeTab === 'for-you' 
+                    ? 'text-blue-700 bg-blue-50 border border-blue-200 shadow-sm' 
+                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50 hover:shadow-sm'
+                }`}
+              >
+                For You
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel>Filter Feed</DropdownMenuLabel>
-              <DropdownMenuSeparator />
+              <Button 
+                variant="ghost" 
+                onClick={() => setActiveTab('following')}
+                className={`text-sm font-semibold px-4 py-2 rounded-xl transition-smooth antialiased ${
+                  activeTab === 'following' 
+                    ? 'text-blue-700 bg-blue-50 border border-blue-200 shadow-sm' 
+                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50 hover:shadow-sm'
+                }`}
+              >
+                Following
+              </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => setActiveTab('discover')}
+                className={`text-sm font-semibold px-4 py-2 rounded-xl transition-smooth antialiased ${
+                  activeTab === 'discover' 
+                    ? 'text-blue-700 bg-blue-50 border border-blue-200 shadow-sm' 
+                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50 hover:shadow-sm'
+                }`}
+              >
+                Discover
+              </Button>
               
-              <DropdownMenuGroup>
-                <DropdownMenuLabel className="text-xs text-muted-foreground font-normal">Feed Type</DropdownMenuLabel>
-                <DropdownMenuCheckboxItem
-                  checked={feedFilters.videos}
-                  onCheckedChange={(checked) => handleFilterChange('videos', checked)}
-                >
-                  Videos
-                </DropdownMenuCheckboxItem>
-                <DropdownMenuCheckboxItem
-                  checked={feedFilters.photos}
-                  onCheckedChange={(checked) => handleFilterChange('photos', checked)}
-                >
-                  Photos
-                </DropdownMenuCheckboxItem>
-              </DropdownMenuGroup>
-              
-              <DropdownMenuSeparator />
-              
-              <DropdownMenuGroup>
-                <DropdownMenuCheckboxItem
-                  checked={feedFilters.recentPosts}
-                  onCheckedChange={(checked) => handleFilterChange('recentPosts', checked)}
-                >
-                  Recent posts
-                </DropdownMenuCheckboxItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </nav>
-        
-        {/* Right Side - Search Bar */}
-        <div className="flex-1 flex justify-end">
-          <div className="relative max-w-md w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Ask me anything"
-              className="pl-10 pr-10 rounded-full bg-muted/60 border border-border focus:ring-2 focus:ring-primary text-sm w-full"
-            />
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full hover:bg-muted"
-            >
-              <Mic className="h-4 w-4" />
-            </Button>
+              {/* Filter Sheet */}
+              <FilterSheet />
+            </nav>
           </div>
+          
+          {/* Right side - Search Bar matching featured column width */}
+          <div className="hidden lg:block">
+            <div className="relative w-full">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+              <Input
+                type="text"
+                placeholder="Search with AI ✨"
+                className="pl-11 pr-11 rounded-full bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:shadow-md text-sm h-10 w-full transition-smooth antialiased text-gray-900 placeholder:text-gray-500 shadow-sm"
+              />
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full hover:bg-gray-100 hover:shadow-sm transition-smooth antialiased"
+              >
+                <Mic className="h-4 w-4 text-gray-500" />
+              </Button>
+            </div>
+          </div>
+          
         </div>
       </div>
     </header>

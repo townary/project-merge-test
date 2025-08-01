@@ -5,6 +5,7 @@ import { Header } from './components/Header'
 import { AppSidebar, SIDEBAR_WIDTH, SIDEBAR_COLLAPSED_WIDTH, LEFT_NAV_WIDTH } from './components/Sidebar'
 import { AddPost } from './components/AddPost'
 import { Post } from './components/Post'
+import { FeaturedContent } from './components/FeaturedContent'
 import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
 
@@ -30,8 +31,32 @@ function MainLayout() {
     }
   };
 
+  // Dynamic content margins based on sidebar state
+  const getContentMargin = () => {
+    switch (sidebarState) {
+      case 'open':
+        return 'ml-12'; // 3rem when sidebar is fully open
+      case 'collapsed':
+        return 'ml-6';  // 1.5rem when sidebar is collapsed
+      case 'closed':
+        return 'ml-4';  // 1rem when sidebar is closed
+    }
+  };
+
+  // Dynamic gap between columns based on sidebar state
+  const getColumnGap = () => {
+    switch (sidebarState) {
+      case 'open':
+        return 'gap-8';  // 2rem gap when sidebar is open
+      case 'collapsed':
+        return 'gap-6';  // 1.5rem gap when sidebar is collapsed
+      case 'closed':
+        return 'gap-4';  // 1rem gap when sidebar is closed
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-background antialiased">
+    <div className="min-h-screen bg-gray-50 antialiased">
       <AppSidebar state={sidebarState} onStateChange={setSidebarState} />
       
       {/* Reopen sidebar button when closed */}
@@ -40,7 +65,7 @@ function MainLayout() {
           variant="outline"
           size="icon"
           onClick={() => setSidebarState('open')}
-          className="fixed top-4 z-50 h-10 w-10 bg-white shadow-md hover:shadow-lg transition-shadow"
+          className="fixed top-4 z-50 h-10 w-10 bg-white shadow-md hover:shadow-lg transition-shadow rounded-xl antialiased"
           style={{ left: `calc(${LEFT_NAV_WIDTH} + 1rem)` }}
           title="Open sidebar"
         >
@@ -49,28 +74,20 @@ function MainLayout() {
       )}
       
       <div
-        className="flex flex-col min-h-screen transition-all duration-300"
+        className="flex flex-col min-h-screen transition-all duration-300 antialiased"
         style={{ marginLeft: getSidebarWidth() }}
       >
-        <Header />
+        <Header sidebarState={sidebarState} />
         <main className="flex-1 px-4 py-8">
-          <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8">
+          <div className={`w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_1fr] ${getColumnGap()}`}>
             {/* Feed column */}
-            <div className="flex flex-col gap-8 max-w-2xl w-full ml-12">
+            <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
               <AddPost />
               <Post />
             </div>
             {/* Featured column */}
             <aside className="hidden lg:block">
-              <div className="bg-card border border-border rounded-xl shadow p-4 min-h-[300px]">
-                <h2 className="font-semibold mb-4">Featured</h2>
-                {/* Placeholder for featured content */}
-                <div className="flex flex-col gap-4">
-                  <div className="bg-muted rounded-lg h-32" />
-                  <div className="bg-muted rounded-lg h-32" />
-                  <div className="bg-muted rounded-lg h-32" />
-                </div>
-              </div>
+              <FeaturedContent />
             </aside>
           </div>
         </main>
