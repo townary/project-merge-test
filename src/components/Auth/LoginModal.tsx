@@ -11,12 +11,15 @@ export default function LoginModal() {
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
+  // Email validation
   const validateEmail = (value: string) => {
     if (!value) return "Email is required";
+    if (/\s/.test(value)) return "No spaces allowed in email";
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(value) ? "" : "Enter a valid email address";
   };
 
+  // Password validation
   const validatePassword = (value: string) => {
     if (!value) return "Password is required";
     return "";
@@ -94,13 +97,15 @@ export default function LoginModal() {
 
             <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
               {/* Email */}
-              <label className="text-[16px] text-gray-700">Email address*</label>
+              <label className="text-[16px] text-gray-700">
+                Email address*
+              </label>
               <TextInput
                 type="email"
-                placeholder=""
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                onBlur={handleEmailBlur}
+                onBlur={() => setEmailError(validateEmail(email))}
+                placeholder=""
               />
               {emailError && (
                 <p className="text-red-500 text-sm -mt-2">{emailError}</p>
@@ -110,10 +115,10 @@ export default function LoginModal() {
               <label className="text-[16px] text-gray-700">Password*</label>
               <TextInput
                 type="password"
-                placeholder=""
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                onBlur={handlePasswordBlur}
+                onBlur={() => setPasswordError(validatePassword(password))}
+                placeholder=""
               />
               {passwordError && (
                 <p className="text-red-500 text-sm -mt-2">{passwordError}</p>

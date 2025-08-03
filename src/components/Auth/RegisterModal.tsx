@@ -12,9 +12,9 @@ export default function RegisterModal() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [captchaChecked, setCaptchaChecked] = useState(false);
-  const [emailError, setEmailError] = useState("");
+  // const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
-  const [confirmPasswordError, setConfirmPasswordError] = useState("");
+  // const [confirmPasswordError, setConfirmPasswordError] = useState("");
 
   // -------- Step 2 fields --------
   const [profileUsername, setProfileUsername] = useState("");
@@ -26,19 +26,59 @@ export default function RegisterModal() {
   const genders = ["Male", "Female", "Non Binary", "Prefer Not to Say"];
   const [genderDropdownOpen, setGenderDropdownOpen] = useState(false);
 
+  // ---- Step 1 validation helpers ----
+  const [emailError, setEmailError] = useState("");
+  const [passwordChecks, setPasswordChecks] = useState({
+    length: false,
+    upper: false,
+    lower: false,
+    number: false,
+    symbol: false,
+  });
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
+
+  // ---- Step 2 validation helpers ----
+  const [usernameChecks, setUsernameChecks] = useState({
+    length: false,
+    chars: false,
+    specials: false,
+    consecutive: false,
+    edge: false,
+    space: false,
+    reserved: false,
+  });
+
+  // Reserved keywords (simulate frontend check)
+  const reservedKeywords = ["admin", "root", "support"];
+
   // -------- Step 3 fields --------
   const [county, setCounty] = useState("");
   const [city, setCity] = useState("");
   const [selectedBusinesses, setSelectedBusinesses] = useState<string[]>([]);
   const businesses = [
-    { id: "b1", name: "Business Name", description: "Detailed description of what this business is and..." },
-    { id: "b2", name: "Business Name", description: "Detailed description of what this business is and..." },
-    { id: "b3", name: "Business Name", description: "Detailed description of what this business is and..." },
+    {
+      id: "b1",
+      name: "Business Name",
+      description: "Detailed description of what this business is and...",
+    },
+    {
+      id: "b2",
+      name: "Business Name",
+      description: "Detailed description of what this business is and...",
+    },
+    {
+      id: "b3",
+      name: "Business Name",
+      description: "Detailed description of what this business is and...",
+    },
   ];
 
   // -------- Validation Logic --------
+
+  // ---- Email validation ----
   const validateEmail = (value: string) => {
     if (!value) return "Email is required";
+    if (/\s/.test(value)) return "No spaces allowed in email";
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(value) ? "" : "Enter a valid email address";
   };
@@ -49,10 +89,43 @@ export default function RegisterModal() {
     return "";
   };
 
+  // ---- Password checklist validation ----
+  const updatePasswordChecks = (value: string) => {
+    setPasswordChecks({
+      length: value.length >= 8,
+      upper: /[A-Z]/.test(value),
+      lower: /[a-z]/.test(value),
+      number: /\d/.test(value),
+      symbol: /[^A-Za-z0-9]/.test(value),
+    });
+  };
+
+  // ---- Confirm password ----
   const validateConfirmPassword = (value: string) => {
     if (!value) return "Please confirm your password";
     if (value !== password) return "Passwords do not match";
     return "";
+  };
+
+  // ---- Username checklist validation ----
+  const updateUsernameChecks = (value: string) => {
+    const specials = (value.match(/[-_.]/g) || []).length;
+    const hasConsecutive = /[-_.]{2,}/.test(value);
+    const startsOrEndsSpecial = /^[-_.]|[-_.]$/.test(value);
+    const hasSpace = /\s/.test(value);
+    const isReserved = reservedKeywords.some((word) =>
+      value.toLowerCase().includes(word)
+    );
+
+    setUsernameChecks({
+      length: value.length >= 4 && value.length <= 30,
+      chars: /^[A-Za-z0-9._-]+$/.test(value),
+      specials: specials <= 3,
+      consecutive: !hasConsecutive,
+      edge: !startsOrEndsSpecial,
+      space: !hasSpace,
+      reserved: !isReserved,
+    });
   };
 
   const validateProfileUsername = (value: string) => {
@@ -65,19 +138,18 @@ export default function RegisterModal() {
 
   const isStep1Valid =
     !validateEmail(email) &&
-    !validatePassword(password) &&
+    Object.values(passwordChecks).every(Boolean) &&
     !validateConfirmPassword(confirmPassword) &&
     captchaChecked;
 
   const isStep2Valid =
-    !validateProfileUsername(profileUsername) &&
+    Object.values(usernameChecks).every(Boolean) &&
     firstName &&
     lastName &&
     gender &&
     dob;
 
-  const isStep3Valid =
-    county && city && selectedBusinesses.length > 0;
+  const isStep3Valid = county && city && selectedBusinesses.length > 0;
 
   const toggleBusinessSelection = (id: string) => {
     setSelectedBusinesses((prev) =>
@@ -119,35 +191,34 @@ export default function RegisterModal() {
             {/* ---------------- STEP 1 ---------------- */}
             {step === 1 && (
               <form className="flex flex-col gap-4">
-
                 {/* Social Icons + Login */}
-<div className="flex justify-between items-center mb-4">
-  <div className="flex gap-3">
-    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-      <img
-        src="https://www.svgrepo.com/show/475656/google-color.svg"
-        alt="Google"
-        className="w-5 h-5"
-      />
-    </button>
-    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-      <img
-        src="https://www.svgrepo.com/show/512120/facebook.svg"
-        alt="Facebook"
-        className="w-5 h-5"
-      />
-    </button>
-  </div>
-  <p className="text-sm text-gray-600">
-    Already have an account?{" "}
-    <button className="text-blue-500 underline">Log in</button>
-  </p>
-</div>
-
-
+                <div className="flex justify-between items-center mb-4">
+                  <div className="flex gap-3">
+                    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+                      <img
+                        src="https://www.svgrepo.com/show/475656/google-color.svg"
+                        alt="Google"
+                        className="w-5 h-5"
+                      />
+                    </button>
+                    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+                      <img
+                        src="https://www.svgrepo.com/show/512120/facebook.svg"
+                        alt="Facebook"
+                        className="w-5 h-5"
+                      />
+                    </button>
+                  </div>
+                  <p className="text-sm text-gray-600">
+                    Already have an account?{" "}
+                    <button className="text-blue-500 underline">Log in</button>
+                  </p>
+                </div>
 
                 {/* Email */}
-                <label className="text-[16px] text-gray-700">Email address*</label>
+                <label className="text-[16px] text-gray-700">
+                  Email address*
+                </label>
                 <TextInput
                   type="email"
                   value={email}
@@ -155,32 +226,84 @@ export default function RegisterModal() {
                   onBlur={() => setEmailError(validateEmail(email))}
                   placeholder=""
                 />
-                {emailError && <p className="text-red-500 text-sm -mt-2">{emailError}</p>}
+                {emailError && (
+                  <p className="text-red-500 text-sm -mt-2">{emailError}</p>
+                )}
 
                 {/* Password */}
                 <label className="text-[16px] text-gray-700">Password*</label>
                 <TextInput
                   type="password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  onBlur={() => setPasswordError(validatePassword(password))}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    updatePasswordChecks(e.target.value);
+                  }}
                   placeholder=""
                 />
-                {passwordError && <p className="text-red-500 text-sm -mt-2">{passwordError}</p>}
+
+                {/* Password Checklist */}
+                <ul className="text-xs text-gray-600 mt-1 space-y-0.5">
+                  <li
+                    className={
+                      passwordChecks.length ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    At least 8 characters
+                  </li>
+                  <li
+                    className={
+                      passwordChecks.upper ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    At least 1 uppercase letter
+                  </li>
+                  <li
+                    className={
+                      passwordChecks.lower ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    At least 1 lowercase letter
+                  </li>
+                  <li
+                    className={
+                      passwordChecks.number ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    At least 1 number
+                  </li>
+                  <li
+                    className={
+                      passwordChecks.symbol ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    At least 1 symbol
+                  </li>
+                </ul>
+
+                {passwordError && (
+                  <p className="text-red-500 text-sm -mt-2">{passwordError}</p>
+                )}
 
                 {/* Confirm Password */}
-                <label className="text-[16px] text-gray-700">Confirm Password*</label>
+                <label className="text-[16px] text-gray-700">
+                  Confirm Password*
+                </label>
                 <TextInput
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   onBlur={() =>
-                    setConfirmPasswordError(validateConfirmPassword(confirmPassword))
+                    setConfirmPasswordError(
+                      validateConfirmPassword(confirmPassword)
+                    )
                   }
                   placeholder=""
                 />
                 {confirmPasswordError && (
-                  <p className="text-red-500 text-sm -mt-2">{confirmPasswordError}</p>
+                  <p className="text-red-500 text-sm -mt-2">
+                    {confirmPasswordError}
+                  </p>
                 )}
 
                 {/* Captcha + Next */}
@@ -229,6 +352,7 @@ export default function RegisterModal() {
                 <label className="text-[16px] text-gray-700">
                   Create the URL for your profile*
                 </label>
+
                 <div className="flex">
                   <span className="p-3 border border-r-0 border-gray-300 rounded-l bg-gray-100 text-gray-600 text-sm whitespace-nowrap">
                     https://duboiscounty.info/
@@ -237,13 +361,72 @@ export default function RegisterModal() {
                     value={profileUsername}
                     onChange={(e) => {
                       setProfileUsername(e.target.value);
-                      setProfileError(validateProfileUsername(e.target.value));
+                      updateUsernameChecks(e.target.value);
                     }}
-                    onBlur={() => setProfileError(validateProfileUsername(profileUsername))}
                     placeholder="yourname"
                     className="rounded-l-none"
                   />
                 </div>
+
+                {/* Username Checklist */}
+                <ul className="text-xs text-gray-600 mt-1 space-y-0.5">
+                  <li
+                    className={
+                      usernameChecks.length ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    4–30 characters
+                  </li>
+                  <li
+                    className={
+                      usernameChecks.chars ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    Only letters, numbers, - _ .
+                  </li>
+                  <li
+                    className={
+                      usernameChecks.specials
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }
+                  >
+                    Max 3 special characters
+                  </li>
+                  <li
+                    className={
+                      usernameChecks.consecutive
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }
+                  >
+                    No consecutive special characters
+                  </li>
+                  <li
+                    className={
+                      usernameChecks.edge ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    Cannot start/end with special character
+                  </li>
+                  <li
+                    className={
+                      usernameChecks.space ? "text-green-600" : "text-red-500"
+                    }
+                  >
+                    No spaces
+                  </li>
+                  <li
+                    className={
+                      usernameChecks.reserved
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }
+                  >
+                    Not a reserved keyword
+                  </li>
+                </ul>
+
                 {profileError && (
                   <p className="text-red-500 text-sm -mt-2">{profileError}</p>
                 )}
@@ -251,7 +434,9 @@ export default function RegisterModal() {
                 {/* Names */}
                 <div className="flex gap-4">
                   <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">First name</label>
+                    <label className="text-[16px] text-gray-700">
+                      First name
+                    </label>
                     <TextInput
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
@@ -259,7 +444,9 @@ export default function RegisterModal() {
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">Last name</label>
+                    <label className="text-[16px] text-gray-700">
+                      Last name
+                    </label>
                     <TextInput
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
@@ -272,7 +459,9 @@ export default function RegisterModal() {
                 <div className="flex gap-4 relative">
                   {/* Custom Gender Dropdown */}
                   <div className="flex-1 relative">
-                    <label className="text-[16px] text-gray-700">Your gender?</label>
+                    <label className="text-[16px] text-gray-700">
+                      Your gender?
+                    </label>
                     <div
                       className="p-3 border border-gray-300 rounded cursor-pointer bg-white"
                       onClick={() => setGenderDropdownOpen((prev) => !prev)}
@@ -301,7 +490,9 @@ export default function RegisterModal() {
 
                   {/* Styled Date Picker */}
                   <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">Date of Birth</label>
+                    <label className="text-[16px] text-gray-700">
+                      Date of Birth
+                    </label>
                     <DatePicker
                       selected={dob}
                       onChange={(date) => setDob(date)}
@@ -345,7 +536,9 @@ export default function RegisterModal() {
                 {/* County & City Fields */}
                 <div className="flex gap-4">
                   <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">Choose Your County</label>
+                    <label className="text-[16px] text-gray-700">
+                      Choose Your County
+                    </label>
                     <TextInput
                       value={county}
                       onChange={(e) => setCounty(e.target.value)}
@@ -353,7 +546,9 @@ export default function RegisterModal() {
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">Choose Your City</label>
+                    <label className="text-[16px] text-gray-700">
+                      Choose Your City
+                    </label>
                     <TextInput
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
@@ -372,10 +567,14 @@ export default function RegisterModal() {
                       <div className="flex gap-3 items-center">
                         <div className="w-12 h-12 bg-gray-300 rounded"></div>
                         <div>
-                          <p className="font-semibold text-gray-800">{biz.name}</p>
+                          <p className="font-semibold text-gray-800">
+                            {biz.name}
+                          </p>
                           <p className="text-sm text-gray-600">
                             {biz.description}{" "}
-                            <span className="text-blue-500 cursor-pointer">more</span>
+                            <span className="text-blue-500 cursor-pointer">
+                              more
+                            </span>
                           </p>
                         </div>
                       </div>
