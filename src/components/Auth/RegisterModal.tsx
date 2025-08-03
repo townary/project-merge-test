@@ -26,6 +26,47 @@ export default function RegisterModal() {
   const genders = ["Male", "Female", "Non Binary", "Prefer Not to Say"];
   const [genderDropdownOpen, setGenderDropdownOpen] = useState(false);
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false); // For Register Step 1
+
+  const EyeIcon = ({ open }: { open: boolean }) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-5 h-5 text-gray-500 cursor-pointer"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      {open ? (
+        // Eye open
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M1.458 12C2.732 7.943 6.576 5 12 5c5.424 0 9.268 2.943 10.542 7-1.274 4.057-5.118 7-10.542 7-5.424 0-9.268-2.943-10.542-7z"
+        />
+      ) : (
+        // Eye closed
+        <>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M1.458 12C2.732 7.943 6.576 5 12 5c5.424 0 9.268 2.943 10.542 7-1.274 4.057-5.118 7-10.542 7-5.424 0-9.268-2.943-10.542-7z"
+          />
+          <line
+            x1="4"
+            y1="20"
+            x2="20"
+            y2="4"
+            stroke="currentColor"
+            strokeWidth={2}
+          />
+        </>
+      )}
+    </svg>
+  );
+
   // ---- Step 1 validation helpers ----
   const [emailError, setEmailError] = useState("");
   const [passwordChecks, setPasswordChecks] = useState({
@@ -231,16 +272,26 @@ export default function RegisterModal() {
                 )}
 
                 {/* Password */}
+                {/* Password */}
                 <label className="text-[16px] text-gray-700">Password*</label>
-                <TextInput
-                  type="password"
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    updatePasswordChecks(e.target.value);
-                  }}
-                  placeholder=""
-                />
+                <div className="relative">
+                  <TextInput
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      updatePasswordChecks(e.target.value);
+                    }}
+                    placeholder=""
+                    className="pr-10"
+                  />
+                  <span
+                    className="absolute right-3 top-3"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    <EyeIcon open={showPassword} />
+                  </span>
+                </div>
 
                 {/* Password Checklist */}
                 <ul className="text-xs text-gray-600 mt-1 space-y-0.5">
@@ -286,20 +337,30 @@ export default function RegisterModal() {
                 )}
 
                 {/* Confirm Password */}
+                {/* Confirm Password */}
                 <label className="text-[16px] text-gray-700">
                   Confirm Password*
                 </label>
-                <TextInput
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  onBlur={() =>
-                    setConfirmPasswordError(
-                      validateConfirmPassword(confirmPassword)
-                    )
-                  }
-                  placeholder=""
-                />
+                <div className="relative">
+                  <TextInput
+                    type={showConfirmPassword ? "text" : "password"}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    onBlur={() =>
+                      setConfirmPasswordError(
+                        validateConfirmPassword(confirmPassword)
+                      )
+                    }
+                    placeholder=""
+                    className="pr-10"
+                  />
+                  <span
+                    className="absolute right-3 top-3"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  >
+                    <EyeIcon open={showConfirmPassword} />
+                  </span>
+                </div>
                 {confirmPasswordError && (
                   <p className="text-red-500 text-sm -mt-2">
                     {confirmPasswordError}
