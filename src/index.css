@@ -109,6 +109,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* Prevent overscroll/bounce effect */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
   }
   
   body {
@@ -116,66 +119,107 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Prevent overscroll/bounce effect */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    /* Prevent pull-to-refresh on mobile */
+    overscroll-behavior-y: none;
   }
   
-  /* Enhanced typography hierarchy with better contrast */
+  /* Prevent overscroll on the main container */
+  #root {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Enhanced typography hierarchy with increased font weights */
   h1 {
-    @apply text-2xl font-bold tracking-tight antialiased;
+    @apply text-2xl font-extrabold tracking-tight antialiased;
     line-height: 1.2;
     color: rgb(30 41 59); /* slate-800 for high contrast */
+    font-weight: 800; /* Increased from 700 to 800 */
   }
   
   h2 {
-    @apply text-xl font-semibold tracking-tight antialiased;
+    @apply text-xl font-bold tracking-tight antialiased;
     line-height: 1.3;
     color: rgb(30 41 59); /* slate-800 for high contrast */
+    font-weight: 700; /* Increased from 600 to 700 */
   }
   
   h3 {
-    @apply text-lg font-semibold tracking-tight antialiased;
+    @apply text-lg font-bold tracking-tight antialiased;
     line-height: 1.4;
     color: rgb(30 41 59); /* slate-800 for high contrast */
+    font-weight: 700; /* Increased from 600 to 700 */
   }
   
   h4 {
     @apply text-base font-semibold antialiased;
     line-height: 1.5;
     color: rgb(30 41 59); /* slate-800 for high contrast */
+    font-weight: 600; /* Increased from 600 to 600 (maintained) */
   }
   
   h5 {
     @apply text-sm font-semibold antialiased;
     line-height: 1.5;
     color: rgb(30 41 59); /* slate-800 for high contrast */
+    font-weight: 600; /* Increased from 600 to 600 (maintained) */
   }
   
   h6 {
     @apply text-xs font-semibold uppercase tracking-wide antialiased;
     line-height: 1.5;
     color: rgb(30 41 59); /* slate-800 for high contrast */
+    font-weight: 600; /* Increased from 600 to 600 (maintained) */
   }
   
-  /* Better line height and contrast for body text */
+  /* Better line height and contrast for body text with increased weight */
   p {
     line-height: 1.6;
     @apply antialiased;
     color: rgb(51 65 85); /* slate-700 for better body text contrast */
+    font-weight: 500; /* Increased from 400 to 500 */
   }
   
-  /* High contrast for important text elements */
+  /* High contrast for important text elements with increased weights */
   .text-primary-contrast {
     color: rgb(15 23 42); /* slate-900 for maximum contrast */
-    @apply antialiased;
+    @apply antialiased font-medium;
+    font-weight: 500;
   }
   
   .text-secondary-contrast {
     color: rgb(30 41 59); /* slate-800 for secondary content */
-    @apply antialiased;
+    @apply antialiased font-medium;
+    font-weight: 500;
   }
   
   .text-muted-contrast {
     color: rgb(71 85 105); /* slate-600 for better muted text contrast */
-    @apply antialiased;
+    @apply antialiased font-medium;
+    font-weight: 500;
+  }
+  
+  /* Global font weight increases for all text elements */
+  body {
+    font-weight: 500; /* Increased from default 400 to 500 */
+  }
+  
+  /* Increase weights for common text elements */
+  span, div, a, li, td, th {
+    font-weight: 500; /* Increased from default 400 to 500 */
+  }
+  
+  /* Labels and buttons with increased weight */
+  label, button, input, textarea, select {
+    font-weight: 600; /* Increased from default 400 to 600 */
+  }
+  
+  /* Small text with increased weight */
+  small, .text-sm, .text-xs {
+    font-weight: 500; /* Increased from default 400 to 500 */
   }
   
   /* Smooth transitions for interactive elements */
@@ -209,5 +253,34 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+  
+  /* Enhanced font weight utility classes */
+  .font-enhanced {
+    font-weight: 500;
+  }
+  
+  .font-enhanced-bold {
+    font-weight: 600;
+  }
+  
+  .font-enhanced-extrabold {
+    font-weight: 700;
+  }
+  
+  /* Typography utility classes with increased weights */
+  .text-heading {
+    font-weight: 700;
+    @apply antialiased;
+  }
+  
+  .text-body-enhanced {
+    font-weight: 500;
+    @apply antialiased;
+  }
+  
+  .text-label-enhanced {
+    font-weight: 600;
+    @apply antialiased;
   }
 }

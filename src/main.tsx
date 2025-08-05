@@ -4,7 +4,7 @@ import './index.css'
 import { Header } from './components/Header'
 import { AppSidebar, SIDEBAR_WIDTH, SIDEBAR_COLLAPSED_WIDTH, LEFT_NAV_WIDTH } from './components/Sidebar'
 import { AddPost } from './components/AddPost'
-import { Post } from './components/Post'
+import { Posts } from './components/Posts'
 import { FeaturedContent } from './components/FeaturedContent'
 import { MessagingWidget } from './components/MessagingWidget'
 import { Button } from './components/ui/button'
@@ -80,15 +80,17 @@ function MainLayout() {
       >
         <Header sidebarState={sidebarState} />
         <main className="flex-1 px-4 py-8">
-          <div className={`w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_1fr] ${getColumnGap()}`}>
+          <div className={`w-full max-w-7xl mx-auto flex ${getColumnGap()}`}>
             {/* Feed column */}
             <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
               <AddPost />
-              <Post />
+              <Posts />
             </div>
-            {/* Featured column */}
-            <aside className="hidden lg:block">
-              <FeaturedContent />
+            {/* Featured column - sticky positioned */}
+            <aside className="hidden lg:block w-96 flex-shrink-0">
+              <div className="sticky top-20">
+                <FeaturedContent />
+              </div>
             </aside>
           </div>
         </main>
