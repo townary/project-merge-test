@@ -93,8 +93,9 @@ export default function RegisterModal() {
   const reservedKeywords = ["admin", "root", "support"];
 
   // -------- Step 3 fields --------
+  // Step 3 fields
   const [county, setCounty] = useState("");
-  const [city, setCity] = useState("");
+  const counties = ["Dubois", "Orange", "Spencer", "Perry"]; // hardcoded for now
   const [selectedBusinesses, setSelectedBusinesses] = useState<string[]>([]);
   const businesses = [
     {
@@ -113,6 +114,12 @@ export default function RegisterModal() {
       description: "Detailed description of what this business is and...",
     },
   ];
+
+  const toggleBusinessSelection = (id: string) => {
+    setSelectedBusinesses((prev) =>
+      prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id]
+    );
+  };
 
   // -------- Validation Logic --------
 
@@ -190,13 +197,7 @@ export default function RegisterModal() {
     gender &&
     dob;
 
-  const isStep3Valid = county && city && selectedBusinesses.length > 0;
-
-  const toggleBusinessSelection = (id: string) => {
-    setSelectedBusinesses((prev) =>
-      prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id]
-    );
-  };
+  const isStep3Valid = county && selectedBusinesses.length > 0;
 
   const handleNext = () => {
     if (step === 1 && isStep1Valid) {
@@ -215,7 +216,7 @@ export default function RegisterModal() {
           className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50"
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
-          <div className="bg-white w-[558px] max-h-[95vh] overflow-y-auto rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
+<div className="bg-white w-[558px] max-h-[95vh] overflow-y-auto scrollbar-hide rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
             {/* Close Button */}
             <button
               className="absolute top-4 right-4 text-xl font-bold"
@@ -424,7 +425,7 @@ export default function RegisterModal() {
                       setProfileUsername(e.target.value);
                       updateUsernameChecks(e.target.value);
                     }}
-                    placeholder="yourname"
+                    placeholder="username"
                     className="rounded-l-none"
                   />
                 </div>
@@ -594,65 +595,62 @@ export default function RegisterModal() {
             {/* ---------------- STEP 3 ---------------- */}
             {step === 3 && (
               <form className="flex flex-col gap-4 max-h-[600px]">
-                {/* County & City Fields */}
-                <div className="flex gap-4">
-                  <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">
-                      Choose Your County
-                    </label>
-                    <TextInput
-                      value={county}
-                      onChange={(e) => setCounty(e.target.value)}
-                      placeholder="Dubois County"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <label className="text-[16px] text-gray-700">
-                      Choose Your City
-                    </label>
-                    <TextInput
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="Bloomington"
-                    />
-                  </div>
+                {/* County Dropdown */}
+                <div className="flex flex-col">
+                  <label className="text-[16px] text-gray-700 mb-1">
+                    Choose the County you're interested in
+                  </label>
+                  <select
+                    value={county}
+                    onChange={(e) => setCounty(e.target.value)}
+                    className="p-3 border border-gray-300 rounded text-gray-600 w-full cursor-pointer"
+                  >
+                    <option value="">Select a county</option>
+                    {counties.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                {/* Business List */}
-                <div className="flex flex-col gap-3 overflow-y-auto max-h-[300px] p-2 border border-gray-200 rounded">
-                  {businesses.map((biz) => (
-                    <div
-                      key={biz.id}
-                      className="flex justify-between items-center p-3 bg-gray-50 rounded border border-gray-200"
-                    >
-                      <div className="flex gap-3 items-center">
-                        <div className="w-12 h-12 bg-gray-300 rounded"></div>
-                        <div>
-                          <p className="font-semibold text-gray-800">
-                            {biz.name}
-                          </p>
-                          <p className="text-sm text-gray-600">
-                            {biz.description}{" "}
-                            <span className="text-blue-500 cursor-pointer">
-                              more
-                            </span>
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => toggleBusinessSelection(biz.id)}
-                        className={`w-6 h-6 flex items-center justify-center rounded-full border ${
-                          selectedBusinesses.includes(biz.id)
-                            ? "bg-black text-white"
-                            : "bg-gray-200 text-gray-500"
-                        }`}
+                {/* Business List (hidden until county selected) */}
+                {county && (
+                  <div className="flex flex-col gap-3 overflow-y-auto max-h-[300px] p-2 border border-gray-200 rounded mt-2">
+                    {businesses.map((biz) => (
+                      <div
+                        key={biz.id}
+                        className="flex justify-between items-center p-3 bg-gray-50 rounded border border-gray-200"
                       >
-                        {selectedBusinesses.includes(biz.id) ? "✓" : "+"}
-                      </button>
-                    </div>
-                  ))}
-                </div>
+                        <div className="flex gap-3 items-center">
+                          <div className="w-12 h-12 bg-gray-300 rounded"></div>
+                          <div>
+                            <p className="font-semibold text-gray-800">
+                              {biz.name}
+                            </p>
+                            <p className="text-sm text-gray-600">
+                              {biz.description}{" "}
+                              <span className="text-blue-500 cursor-pointer">
+                                more
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => toggleBusinessSelection(biz.id)}
+                          className={`w-6 h-6 flex items-center justify-center rounded-full border ${
+                            selectedBusinesses.includes(biz.id)
+                              ? "bg-black text-white"
+                              : "bg-gray-200 text-gray-500"
+                          }`}
+                        >
+                          {selectedBusinesses.includes(biz.id) ? "✓" : "+"}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Back & Submit Buttons */}
                 <div className="flex justify-between mt-4">
