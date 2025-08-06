@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch } from "lucide-react"
+import { Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch, Building2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -20,14 +20,21 @@ type SidebarState = 'open' | 'collapsed' | 'closed';
 interface AppSidebarProps {
   state: SidebarState;
   onStateChange: (state: SidebarState) => void;
+  currentPage?: string;
+  onPageChange?: (page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch') => void;
 }
 
-const navItems = [
-  { name: 'News Feed', icon: Newspaper, active: true },
-  { name: 'Marketplace', icon: Store },
-  { name: 'Jobs', icon: Briefcase },
-  { name: 'Groups', icon: Users },
-  { name: 'Watch', icon: Play },
+const navItems: Array<{
+  name: string;
+  icon: React.ComponentType<any>;
+  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch';
+}> = [
+  { name: 'News Feed', icon: Newspaper, page: 'news-feed' },
+  { name: 'Marketplace', icon: Store, page: 'marketplace' },
+  { name: 'Business', icon: Building2, page: 'business' },
+  { name: 'Jobs', icon: Briefcase, page: 'jobs' },
+  { name: 'Groups', icon: Users, page: 'groups' },
+  { name: 'Watch', icon: Play, page: 'watch' },
 ]
 
 const exploreCounty = [
@@ -117,7 +124,7 @@ function LeftNavigation() {
   );
 }
 
-export function AppSidebar({ state, onStateChange }: AppSidebarProps) {
+export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: AppSidebarProps) {
   const handleMinimizeClick = () => {
     if (state === 'open') {
       onStateChange('collapsed');
@@ -215,9 +222,10 @@ export function AppSidebar({ state, onStateChange }: AppSidebarProps) {
               <Button
                 key={item.name}
                 variant="ghost"
+                onClick={() => onPageChange?.(item.page)}
                 className={cn(
                   "flex items-center gap-3 rounded-xl mb-2 font-semibold transition-smooth justify-start px-4 py-3 text-left w-full antialiased",
-                  item.active ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100" : "text-gray-800 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+                  currentPage === item.page ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100" : "text-gray-800 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
                 )}
               >
                 <item.icon className="h-5 w-5" />
