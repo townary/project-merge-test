@@ -8,11 +8,12 @@ import { Posts } from './components/Posts'
 import { FeaturedContent } from './components/FeaturedContent'
 import { MessagingWidget } from './components/MessagingWidget'
 import { Business } from './components/Business'
+import { BusinessDetail } from './components/BusinessDetail'
 import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
-type CurrentPage = 'news-feed' | 'business';
+type CurrentPage = 'news-feed' | 'business' | 'business-detail';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -23,6 +24,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 function MainLayout() {
   const [sidebarState, setSidebarState] = React.useState<SidebarState>('open');
   const [currentPage, setCurrentPage] = React.useState<CurrentPage>('news-feed');
+  const [selectedBusinessId, setSelectedBusinessId] = React.useState<string | null>(null);
   
   const getSidebarWidth = () => {
     switch (sidebarState) {
@@ -90,17 +92,29 @@ function MainLayout() {
         <main className="flex-1 px-4 py-8">
           <div className={`w-full max-w-7xl mx-auto flex ${getColumnGap()}`}>
             {/* Main content column */}
-            <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
-              {currentPage === 'news-feed' && (
-                <>
-                  <AddPost />
-                  <Posts />
-                </>
-              )}
-              {currentPage === 'business' && (
-                <Business />
-              )}
-            </div>
+            {currentPage === 'business-detail' ? (
+              <div className="w-full">
+                <BusinessDetail 
+                  businessId={selectedBusinessId || undefined}
+                  onBack={() => setCurrentPage('business')}
+                />
+              </div>
+            ) : (
+              <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
+                {currentPage === 'news-feed' && (
+                  <>
+                    <AddPost />
+                    <Posts />
+                  </>
+                )}
+                {currentPage === 'business' && (
+                  <Business onBusinessClick={(businessId) => {
+                    setSelectedBusinessId(businessId);
+                    setCurrentPage('business-detail');
+                  }} />
+                )}
+              </div>
+            )}
             {/* Featured column - sticky positioned */}
             {currentPage === 'news-feed' && (
               <aside className="hidden lg:block w-96 flex-shrink-0">

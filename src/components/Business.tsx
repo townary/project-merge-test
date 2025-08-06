@@ -21,6 +21,10 @@ interface Business {
   isOpen: boolean;
 }
 
+interface BusinessProps {
+  onBusinessClick?: (businessId: string) => void;
+}
+
 const mockBusinesses: Business[] = [
   {
     id: '1',
@@ -95,7 +99,7 @@ const mockBusinesses: Business[] = [
   }
 ];
 
-export function Business() {
+export function Business({ onBusinessClick }: BusinessProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null);
 
@@ -106,7 +110,11 @@ export function Business() {
   );
 
   const handleBusinessClick = (business: Business) => {
-    setSelectedBusiness(business);
+    if (onBusinessClick) {
+      onBusinessClick(business.id);
+    } else {
+      setSelectedBusiness(business);
+    }
   };
 
   const handleBackClick = () => {
