@@ -19,6 +19,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { BusinessPost } from './BusinessPost';
+import { BusinessNews } from './BusinessNews';
+
 
 interface BusinessDetailProps {
   businessId?: string;
@@ -122,19 +124,23 @@ const mockPosts = [
   }
 ];
 
-const navItems = [
-  { name: 'Home', active: true },
-  { name: 'Events' },
-  { name: 'Jobs' },
-  { name: 'News' },
-  { name: 'Projects' },
-  { name: 'Invite' },
-  { name: 'Subscription' },
-  { name: 'Members' }
-];
+// const navItems = [
+//   { name: 'Home', active: true },
+//   { name: 'Events' },
+//   { name: 'Jobs' },
+//   { name: 'News' },
+//   { name: 'Projects' },
+//   { name: 'Invite' },
+//   { name: 'Subscription' },
+//   { name: 'Members' }
+// ];
+const navItems = ['Home', 'Events', 'Jobs', 'News', 'Projects', 'Invite', 'Subscription', 'Members'] as const;
+
 
 export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
   const [isFollowing, setIsFollowing] = useState(false);
+  const [activeTab, setActiveTab] = useState<'Home' | 'Events' | 'Jobs' | 'News' | 'Projects' | 'Invite' | 'Subscription' | 'Members'>('Home');
+
 
   const handleFollow = () => {
     setIsFollowing(!isFollowing);
@@ -247,7 +253,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
             >
               ← Back to Businesses
             </Button>
-            <nav className="flex space-x-8">
+            {/* <nav className="flex space-x-8">
               {navItems.map((item) => (
                 <button
                   key={item.name}
@@ -260,7 +266,22 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                   {item.name}
                 </button>
               ))}
-            </nav>
+            </nav> */}
+            <nav className="flex space-x-8">
+  {navItems.map((item) => (
+    <button
+      key={item}
+      onClick={() => setActiveTab(item)}
+      className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+        activeTab === item
+          ? 'border-blue-500 text-blue-600'
+          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+      }`}
+    >
+      {item}
+    </button>
+  ))}
+</nav>
           </div>
         </div>
       </div>
@@ -270,15 +291,23 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column - User Content */}
           <div className="lg:col-span-2 space-y-6">
-            {mockPosts.map((post, index) => (
-              <BusinessPost
-                key={index}
-                author={post.author}
-                content={post.content}
-                image={post.image}
-                experience={post.experience}
-              />
-            ))}
+            {activeTab === 'Home' && (
+    <>
+      {mockPosts.map((post, index) => (
+        <BusinessPost
+          key={index}
+          author={post.author}
+          content={post.content}
+          image={post.image}
+          experience={post.experience}
+        />
+      ))}
+    </>
+  )}
+
+  {activeTab === 'News' && (
+    <BusinessNews businessId={businessId} />
+  )}
           </div>
 
           {/* Right Column - Business Info */}
