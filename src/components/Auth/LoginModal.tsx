@@ -113,24 +113,22 @@ export default function LoginModal() {
             </h2>
 
             {/* Social Icons & Sign-up */}
-            <div className="flex justify-between items-center mb-6">
-              <div className="flex gap-3">
-                <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-                  <img
-                    src="https://www.svgrepo.com/show/475656/google-color.svg"
-                    alt="Google"
-                    className="w-5 h-5"
-                  />
-                </button>
-                <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-                  <img
-                    src="https://www.svgrepo.com/show/512120/facebook.svg"
-                    alt="Facebook"
-                    className="w-5 h-5"
-                  />
-                </button>
-              </div>
-              <p className="text-sm text-gray-600">
+            <div className="flex items-center mb-6">
+              <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+                <img
+                  src="https://www.svgrepo.com/show/475656/google-color.svg"
+                  alt="Google"
+                  className="w-5 h-5"
+                />
+              </button>
+              <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center ml-2">
+                <img
+                  src="https://www.svgrepo.com/show/512120/facebook.svg"
+                  alt="Facebook"
+                  className="w-5 h-5"
+                />
+              </button>
+              <p className="text-sm text-gray-600 ml-3">
                 Don’t have an account?{" "}
                 <button className="text-blue-500 underline">Sign up</button>
               </p>
