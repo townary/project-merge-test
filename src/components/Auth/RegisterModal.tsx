@@ -15,6 +15,9 @@ export default function RegisterModal() {
   // const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   // const [confirmPasswordError, setConfirmPasswordError] = useState("");
+  // show rules only after user interacted
+  const [passwordTouched, setPasswordTouched] = useState(false);
+  const [usernameTouched, setUsernameTouched] = useState(false);
 
   // -------- Step 2 fields --------
   const [profileUsername, setProfileUsername] = useState("");
@@ -88,6 +91,9 @@ export default function RegisterModal() {
     space: false,
     reserved: false,
   });
+
+  const allPasswordOk = Object.values(passwordChecks).every(Boolean);
+  const allUsernameOk = Object.values(usernameChecks).every(Boolean);
 
   // Reserved keywords (simulate frontend check)
   const reservedKeywords = ["admin", "root", "support"];
@@ -216,7 +222,7 @@ export default function RegisterModal() {
           className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50"
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
-<div className="bg-white w-[558px] max-h-[95vh] overflow-y-auto scrollbar-hide rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
+          <div className="bg-white w-[558px] max-h-[95vh] overflow-y-auto scrollbar-hide rounded-[24px] shadow-[0_4px_20px_5px_rgba(0,0,0,0.03)] p-10 relative">
             {/* Close Button */}
             <button
               className="absolute top-4 right-4 text-xl font-bold"
@@ -234,24 +240,22 @@ export default function RegisterModal() {
             {step === 1 && (
               <form className="flex flex-col gap-4">
                 {/* Social Icons + Login */}
-                <div className="flex justify-between items-center mb-4">
-                  <div className="flex gap-3">
-                    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-                      <img
-                        src="https://www.svgrepo.com/show/475656/google-color.svg"
-                        alt="Google"
-                        className="w-5 h-5"
-                      />
-                    </button>
-                    <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
-                      <img
-                        src="https://www.svgrepo.com/show/512120/facebook.svg"
-                        alt="Facebook"
-                        className="w-5 h-5"
-                      />
-                    </button>
-                  </div>
-                  <p className="text-sm text-gray-600">
+                <div className="flex items-center mb-6">
+                  <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center">
+                    <img
+                      src="https://www.svgrepo.com/show/475656/google-color.svg"
+                      alt="Google"
+                      className="w-5 h-5"
+                    />
+                  </button>
+                  <button className="w-10 h-10 border border-gray-300 rounded flex items-center justify-center ml-2">
+                    <img
+                      src="https://www.svgrepo.com/show/512120/facebook.svg"
+                      alt="Facebook"
+                      className="w-5 h-5"
+                    />
+                  </button>
+                  <p className="text-sm text-gray-600 ml-3">
                     Already have an account?{" "}
                     <button className="text-blue-500 underline">Log in</button>
                   </p>
@@ -283,6 +287,7 @@ export default function RegisterModal() {
                       setPassword(e.target.value);
                       updatePasswordChecks(e.target.value);
                     }}
+                    onBlur={() => setPasswordTouched(true)}
                     placeholder=""
                     className="pr-10"
                   />
@@ -295,48 +300,19 @@ export default function RegisterModal() {
                 </div>
 
                 {/* Password Checklist */}
-                <ul className="text-xs text-gray-600 mt-1 space-y-0.5">
-                  <li
-                    className={
-                      passwordChecks.length ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    At least 8 characters
-                  </li>
-                  <li
-                    className={
-                      passwordChecks.upper ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    At least 1 uppercase letter
-                  </li>
-                  <li
-                    className={
-                      passwordChecks.lower ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    At least 1 lowercase letter
-                  </li>
-                  <li
-                    className={
-                      passwordChecks.number ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    At least 1 number
-                  </li>
-                  <li
-                    className={
-                      passwordChecks.symbol ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    At least 1 symbol
-                  </li>
-                </ul>
-
-                {passwordError && (
-                  <p className="text-red-500 text-sm -mt-2">{passwordError}</p>
+                {passwordTouched && password && !allPasswordOk && (
+                  <ul className="text-xs text-red-500 mt-1 space-y-0.5">
+                    {!passwordChecks.length && <li>At least 8 characters</li>}
+                    {!passwordChecks.upper && (
+                      <li>At least 1 uppercase letter</li>
+                    )}
+                    {!passwordChecks.lower && (
+                      <li>At least 1 lowercase letter</li>
+                    )}
+                    {!passwordChecks.number && <li>At least 1 number</li>}
+                    {!passwordChecks.symbol && <li>At least 1 symbol</li>}
+                  </ul>
                 )}
-
                 {/* Confirm Password */}
                 {/* Confirm Password */}
                 <label className="text-[16px] text-gray-700">
@@ -425,72 +401,33 @@ export default function RegisterModal() {
                       setProfileUsername(e.target.value);
                       updateUsernameChecks(e.target.value);
                     }}
-                    placeholder="username"
+                    onBlur={() => setUsernameTouched(true)}
+                    placeholder="yourname"
                     className="rounded-l-none"
                   />
                 </div>
 
                 {/* Username Checklist */}
-                <ul className="text-xs text-gray-600 mt-1 space-y-0.5">
-                  <li
-                    className={
-                      usernameChecks.length ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    4–30 characters
-                  </li>
-                  <li
-                    className={
-                      usernameChecks.chars ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    Only letters, numbers, - _ .
-                  </li>
-                  <li
-                    className={
-                      usernameChecks.specials
-                        ? "text-green-600"
-                        : "text-red-500"
-                    }
-                  >
-                    Max 3 special characters
-                  </li>
-                  <li
-                    className={
-                      usernameChecks.consecutive
-                        ? "text-green-600"
-                        : "text-red-500"
-                    }
-                  >
-                    No consecutive special characters
-                  </li>
-                  <li
-                    className={
-                      usernameChecks.edge ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    Cannot start/end with special character
-                  </li>
-                  <li
-                    className={
-                      usernameChecks.space ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    No spaces
-                  </li>
-                  <li
-                    className={
-                      usernameChecks.reserved
-                        ? "text-green-600"
-                        : "text-red-500"
-                    }
-                  >
-                    Not a reserved keyword
-                  </li>
-                </ul>
-
-                {profileError && (
-                  <p className="text-red-500 text-sm -mt-2">{profileError}</p>
+                {usernameTouched && profileUsername && !allUsernameOk && (
+                  <ul className="text-xs text-red-500 mt-1 space-y-0.5">
+                    {!usernameChecks.length && <li>4–30 characters</li>}
+                    {!usernameChecks.chars && (
+                      <li>Only letters, numbers, - _ .</li>
+                    )}
+                    {!usernameChecks.specials && (
+                      <li>Max 3 special characters</li>
+                    )}
+                    {!usernameChecks.consecutive && (
+                      <li>No consecutive special characters</li>
+                    )}
+                    {!usernameChecks.edge && (
+                      <li>Cannot start/end with special character</li>
+                    )}
+                    {!usernameChecks.space && <li>No spaces</li>}
+                    {!usernameChecks.reserved && (
+                      <li>Not a reserved keyword</li>
+                    )}
+                  </ul>
                 )}
 
                 {/* Names */}
