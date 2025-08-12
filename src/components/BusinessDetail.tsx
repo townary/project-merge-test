@@ -311,6 +311,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
           </div>
 
           {/* Right Column - Business Info */}
+          {activeTab !== 'News' && (
           <div className="space-y-4 sticky top-20">
             {/* About Section */}
             <Card>
@@ -444,6 +445,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
               </CardContent>
             </Card>
           </div>
+          )}
         </div>
       </div>
     </div>

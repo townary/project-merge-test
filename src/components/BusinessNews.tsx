@@ -1,6 +1,6 @@
 import React from 'react';
 import image1 from './Assets/newspageimg1.jpg';
-import image2 from './Assets/newspageimg2.jpg'
+import image2 from './Assets/newspageimg2.jpg';
 import image3 from './Assets/newspageimg3.jpg';
 import image4 from './Assets/newspageimg4.jpg';
 
@@ -39,11 +39,11 @@ const newsItems = [
   },
 ];
 
-export const BusinessNews: React.FC<BusinessNewsProps> = ({ businessId }) => {
+export const BusinessNews: React.FC<BusinessNewsProps> = () => {
   return (
-    <div className="space-y-8">
+    <div className="w-full max-w-none px-4 md:px-8 py-6">
       {/* Featured News Card */}
-      <div className="bg-white rounded-xl shadow-md overflow-hidden">
+      <div className="bg-white rounded-xl shadow-md overflow-hidden mb-8">
         <div className="relative h-80 w-full">
           <img
             src={newsItems[0].image}
@@ -58,15 +58,17 @@ export const BusinessNews: React.FC<BusinessNewsProps> = ({ businessId }) => {
           <p className="text-gray-500 text-sm mb-2">
             {newsItems[0].date} &nbsp;—&nbsp; {newsItems[0].timeToRead}
           </p>
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">{newsItems[0].title}</h2>
-          <button className="text-blue-600 hover:underline text-sm font-medium">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">
+            {newsItems[0].title}
+          </h2>
           <a
             href="https://indianawinefair.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 font-medium hover:underline">
+            className="text-blue-600 font-medium hover:underline text-sm"
+          >
             Read Article
-            </a></button>
+          </a>
         </div>
       </div>
 
@@ -88,16 +90,17 @@ export const BusinessNews: React.FC<BusinessNewsProps> = ({ businessId }) => {
               <p className="text-gray-500 text-xs mb-1">
                 {item.date} &nbsp;—&nbsp; {item.timeToRead}
               </p>
-              <h3 className="text-sm font-semibold text-gray-900 mb-2">{item.title}</h3>
-              <button className="text-blue-600 hover:underline text-xs font-medium">
-                <a
-                    href="https://indianawinefair.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 font-medium hover:underline">
-                    Read Article
-                    </a>
-              </button>
+              <h3 className="text-sm font-semibold text-gray-900 mb-2">
+                {item.title}
+              </h3>
+              <a
+                href="https://indianawinefair.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 font-medium hover:underline text-xs"
+              >
+                Read Article
+              </a>
             </div>
           </div>
         ))}
