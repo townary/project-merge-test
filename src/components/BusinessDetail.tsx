@@ -286,11 +286,41 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
         </div>
       </div>
 
+      {activeTab === 'News' ? (
+  // FULL WIDTH LAYOUT FOR NEWS TAB
+  <div className="w-full px-4 py-8">
+    <BusinessNews businessId={businessId} />
+  </div>
+) : (
+  // DEFAULT LAYOUT FOR OTHER TABS
+  <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {/* Left Column - User Content */}
+      <div className="lg:col-span-2 space-y-6">
+        {mockPosts.map((post, index) => (
+          <BusinessPost
+            key={index}
+            author={post.author}
+            content={post.content}
+            image={post.image}
+            experience={post.experience}
+          />
+        ))}
+      </div>
+
+      {/* Right Column - Business Info */}
+      <div className="space-y-4 sticky top-20">
+        {/* ...About, Info, Menu, Reviews... */}
+      </div>
+    </div>
+  </div>
+)}
+
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {/* <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8"> */}
           {/* Left Column - User Content */}
-          <div className="lg:col-span-2 space-y-6">
+          {/* <div className="lg:col-span-2 space-y-6">
             {activeTab === 'Home' && (
     <>
       {mockPosts.map((post, index) => (
@@ -308,13 +338,13 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
   {activeTab === 'News' && (
     <BusinessNews businessId={businessId} />
   )}
-          </div>
+          </div> */}
 
           {/* Right Column - Business Info */}
-          {activeTab !== 'News' && (
-          <div className="space-y-4 sticky top-20">
+          {/* {activeTab !== 'News' && (
+          <div className="space-y-4 sticky top-20"> */}
             {/* About Section */}
-            <Card>
+            {/* <Card>
               <CardHeader>
                 <CardTitle>About</CardTitle>
               </CardHeader>
@@ -326,10 +356,10 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                   Read More
                 </Button>
               </CardContent>
-            </Card>
+            </Card> */}
 
             {/* Additional Information */}
-            <Card>
+            {/* <Card>
               <CardHeader>
                 <CardTitle>Additional information</CardTitle>
               </CardHeader>
@@ -401,10 +431,10 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </Card> */}
 
             {/* Reviews Section */}
-            <Card>
+            {/* <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Reviews</CardTitle>
@@ -447,7 +477,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
           </div>
           )}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 } 
