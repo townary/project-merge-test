@@ -66,7 +66,7 @@ export const BusinessNews: React.FC<BusinessNewsProps> = () => {
           <h2 className="text-xl font-semibold text-gray-900 mb-4">
             {newsItems[0].title}
           </h2>
-          <a
+          {/* <a
             href={newsItems[0].link}
             target="_blank"
             rel="noopener noreferrer"
@@ -80,7 +80,33 @@ export const BusinessNews: React.FC<BusinessNewsProps> = () => {
             }}
           >
             Read Article
-          </a>
+          </a> */}
+          <div className="pt-4">
+  {/* <p className="text-gray-500 text-sm mb-2">
+    {newsItems[0].date} &nbsp;—&nbsp; {newsItems[0].timeToRead}
+  </p>
+  <h2 className="text-xl font-semibold text-gray-900 mb-4">
+    {newsItems[0].title}
+  </h2> */}
+  <div className="flex justify-end">
+    <a
+      href={newsItems[0].link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block text-sm font-medium border border-gray-300 rounded-lg text-blue-600 hover:bg-gray-100 transition-all"
+      style={{
+        padding: '10px 24px 10px 16px',
+        borderRadius: '8px',
+        borderWidth: '1px',
+        height: '40px',
+        width: '126px',
+      }}
+    >
+      Read Article
+    </a>
+  </div>
+</div>
+
         </div>
       </div>
 
