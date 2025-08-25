@@ -11,10 +11,9 @@ import { Business } from './components/Business'
 import { BusinessDetail } from './components/BusinessDetail'
 import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
-import EventsPage from './components/EventsPage'
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
-type CurrentPage = 'news-feed' | 'business' | 'business-detail' | 'events';
+type CurrentPage = 'news-feed' | 'business' | 'business-detail';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -108,12 +107,6 @@ function MainLayout() {
                     <Posts />
                   </>
                 )}
-                {
-                  currentPage === "events" && (
-                    <EventsPage />
-                  )
-                  
-                }
                 {currentPage === 'business' && (
                   <Business onBusinessClick={(businessId) => {
                     setSelectedBusinessId(businessId);
