@@ -13,7 +13,7 @@ import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
-type CurrentPage = 'news-feed' | 'business' | 'business-detail' | 'events';
+type CurrentPage = 'news-feed' | 'business' | 'business-detail';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -116,25 +116,19 @@ function MainLayout() {
                   </>
                 )}
 
-                {currentPage === 'business' && (
-                  <Business onBusinessClick={(businessId) => {
-                    setSelectedBusinessId(businessId);
-                    setCurrentPage('business-detail');
-                  }} />
-                )}
+
               </div>
-            )}
-            {/* Featured column - sticky positioned */}
-            {currentPage === 'news-feed' && (
-              <aside className="hidden lg:block w-96 flex-shrink-0">
-                <div className="sticky top-20">
-                  <FeaturedContent />
-                </div>
-              </aside>
-            )}
-
-          </div>
-
+              
+              {/* Featured column - sticky positioned */}
+              {currentPage === 'news-feed' && (
+                <aside className="hidden lg:block w-96 flex-shrink-0">
+                  <div className="sticky top-20">
+                    <FeaturedContent />
+                  </div>
+                </aside>
+              )}
+            </div>
+          )}
         </main>
       </div>
       <MessagingWidget currentPage={currentPage} />
