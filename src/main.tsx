@@ -13,7 +13,7 @@ import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
-type CurrentPage = 'news-feed' | 'business' | 'business-detail';
+type CurrentPage = 'news-feed' | 'business' | 'business-detail' | 'events';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -90,16 +90,24 @@ function MainLayout() {
       >
         <Header sidebarState={sidebarState} />
         <main className="flex-1 px-4 py-8">
-          <div className={`w-full max-w-7xl mx-auto flex ${getColumnGap()}`}>
-            {/* Main content column */}
-            {currentPage === 'business-detail' ? (
-              <div className="w-full">
-                <BusinessDetail 
-                  businessId={selectedBusinessId || undefined}
-                  onBack={() => setCurrentPage('business')}
-                />
-              </div>
-            ) : (
+          {currentPage === 'business-detail' ? (
+            <div className="w-full">
+              <BusinessDetail 
+                businessId={selectedBusinessId || undefined}
+                onBack={() => setCurrentPage('business')}
+              />
+            </div>
+          ) : currentPage === 'business' ? (
+            // Business page - full width layout
+            <div className="w-full">
+              <Business onBusinessClick={(businessId) => {
+                setSelectedBusinessId(businessId);
+                setCurrentPage('business-detail');
+              }} />
+            </div>
+          ) : (
+            // News feed - constrained layout
+            <div className={`max-w-7xl mx-auto flex ${getColumnGap()}`}>
               <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
                 {currentPage === 'news-feed' && (
                   <>
@@ -107,6 +115,7 @@ function MainLayout() {
                     <Posts />
                   </>
                 )}
+
                 {currentPage === 'business' && (
                   <Business onBusinessClick={(businessId) => {
                     setSelectedBusinessId(businessId);
@@ -125,9 +134,10 @@ function MainLayout() {
             )}
 
           </div>
+
         </main>
       </div>
-      <MessagingWidget />
+      <MessagingWidget currentPage={currentPage} />
     </div>
   )
 }
