@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -16,6 +16,12 @@ import {
   Paperclip,
   Smile
 } from 'lucide-react'
+
+type CurrentPage = 'news-feed' | 'business' | 'business-detail';
+
+interface MessagingWidgetProps {
+  currentPage?: CurrentPage;
+}
 
 // Mock data for messages
 const mockMessages = [
@@ -170,7 +176,7 @@ const mockConversations = {
   ]
 }
 
-export function MessagingWidget() {
+export function MessagingWidget({ currentPage = 'news-feed' }: MessagingWidgetProps) {
   const [isExpanded, setIsExpanded] = useState(false)
   const [activeTab, setActiveTab] = useState<'focused' | 'other'>('focused')
   const [searchQuery, setSearchQuery] = useState('')
@@ -198,7 +204,7 @@ export function MessagingWidget() {
       {/* Separate Conversation Box - Positioned to the left */}
       {selectedConversation && (
         <div className="fixed top-400 bottom-0 z-50" style={{ 
-          right: 'calc(28% + 1rem)', // Position to the left of the main widget
+          right: currentPage === 'business' ? 'calc(350px + 1rem)' : 'calc(28% + 1rem)', // Adjust position for business page
           width: '450px',
           maxWidth: '500px'
         }}>
@@ -301,11 +307,11 @@ export function MessagingWidget() {
         </div>
       )}
 
-        {/* Main Messaging Widget - Always in the same position */}
+        {/* Main Messaging Widget - Positioned based on current page */}
         <div className="fixed top-400 bottom-0 z-50" style={{ 
-          right: '1rem',
-          width: 'calc(33.333% - 2rem)', // Match the 1fr column width minus padding
-          maxWidth: '400px' // Set a reasonable max width
+          right: currentPage === 'business' ? '1rem' : '1rem',
+          width: currentPage === 'business' ? '350px' : 'calc(33.333% - 2rem)', // Smaller width for business page
+          maxWidth: currentPage === 'business' ? '350px' : '400px' // Smaller max width for business page
         }}>
           {isExpanded ? (
             <Card className="w-full h-full bg-white shadow-2xl border border-gray-200 rounded-xl flex flex-col">

@@ -54,9 +54,9 @@ function LeftNavigation() {
       style={{ width: LEFT_NAV_WIDTH }}
     >
       {/* Top Icon */}
-      <div className="p-3 flex justify-center">
+              <div className="p-3 flex justify-center">
         <div className="w-10 h-10 bg-gradient-to-br rounded-xl flex items-center justify-center">
-          <img src = "src/public/new-removebg-preview.png" ></img>
+          <img src="/new-removebg-preview.png" alt="Logo" />
         </div>
       </div>
       
