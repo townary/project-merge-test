@@ -17,13 +17,14 @@ import {
   Bookmark,
   MoreVertical,
   Plus,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { BusinessPost } from "./BusinessPost";
-import { BusinessNews } from "./BusinessNews";
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { BusinessPost } from './BusinessPost';
+import { FiMapPin, FiCalendar, FiClock, FiLock } from "react-icons/fi";
+import eventDp from "../assets/EventDp.png";
 
 
 interface BusinessDetailProps {
@@ -144,6 +145,70 @@ const mockPosts = [
 ];
 
 
+const EVENTS = [
+  {
+    tag: "Musical Event",
+    img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1000&q=80",
+  },
+  {
+    tag: "Live Event",
+    img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=80",
+  },
+  {
+    tag: "Wine Tasting",
+    img: "https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?w=1000&q=80",
+  },
+  {
+    tag: "Meetup",
+    img: "https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?w=1000&q=80",
+  },
+];
+
+const EventCard: React.FC<{ tag: string; img: string }> = ({ tag, img }) => (
+  <div className="rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md">
+    <div className="relative">
+      <img src={img} alt={tag} className="h-56 w-full rounded-t-2xl object-cover" />
+      {/* tag chip */}
+      <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-xs font-medium shadow">
+        {tag}
+      </span>
+      {/* lock */}
+      <span className="absolute right-3 top-3 rounded-full bg-black/50 p-1 text-white">
+        <FiLock size={14} />
+      </span>
+      {/* carousel dots on image */}
+      <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span
+            key={i}
+            className={`h-1.5 w-1.5 rounded-full ${i === 2 ? "bg-white" : "bg-white/60"}`}
+          />
+        ))}
+      </div>
+    </div>
+
+    <div className="p-4">
+      <h3 className="truncate text-[15px] font-semibold leading-tight">
+        Sunday Groove 07.16
+      </h3>
+
+      <div className="mt-2 space-y-1 text-sm text-gray-700">
+        <div className="flex items-center gap-2">
+          <FiMapPin className="shrink-0 text-blue-600" /> 102 E tempor, Bloomington, IN 47408
+        </div>
+        <div className="flex items-center gap-2">
+          <FiCalendar className="shrink-0 text-blue-600" /> Jan 15–Jan 20
+        </div>
+        <div className="flex items-center gap-2">
+          <FiClock className="shrink-0 text-blue-600" /> 7:00 PM – 11:00 PM
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+
+
 const navItems = ['Home', 'Events', 'Jobs', 'News', 'Projects', 'Invite', 'Subscription', 'Members'] as const;
 
 const mockJobs: Job[] = [
@@ -175,6 +240,7 @@ const mockJobs: Job[] = [
     type: JOB_TYPES[1],
     benefits: ["Health insurance"],
   },
+
 ];
 
 
@@ -182,7 +248,9 @@ const mockJobs: Job[] = [
 
 export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
   const [isFollowing, setIsFollowing] = useState(false);
+
   const [activeTab, setActiveTab] = useState<'Home' | 'Events' | 'Jobs' | 'News' | 'Projects' | 'Invite' | 'Subscription' | 'Members'>('Home');
+
 
   const handleFollow = () => {
     setIsFollowing(!isFollowing);
@@ -192,6 +260,10 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
     if (onBack) {
       onBack();
     }
+  };
+
+  const handleTabChange = (tabName: string) => {
+    setActiveTab(tabName);
   };
 
   const renderStars = (rating: number) => {
@@ -209,132 +281,135 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
     ));
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Banner Section */}
-      <div className="relative">
-        {/* Banner Image */}
-        <div
-          className="h-64 bg-cover bg-center rounded-t-xl overflow-hidden"
-          style={{ backgroundImage: `url(${mockBusiness.bannerImage})` }}
-        >
-          <div className="absolute inset-0 bg-black/30"></div>
-        </div>
-
-        {/* Logo positioned over banner like LinkedIn */}
-        <div className="absolute -bottom-8 left-6">
-          <div className="w-20 h-20 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg border-4 border-white">
-            <span className="text-white font-bold text-2xl">W</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Business Info Section */}
-      <div className="bg-white px-6 pt-12 pb-6 rounded-b-xl shadow-sm">
-        <div className="flex items-center justify-between">
-          {/* Left side - Business info */}
-          <div className="flex-1">
-            {/* Business name */}
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">
-              {mockBusiness.name}
-            </h1>
-
-            {/* Business info line with icons and rating */}
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-600">
-                {mockBusiness.category} • {mockBusiness.cuisine} •
-              </span>
-              <span className="text-green-600 font-medium">
-                {mockBusiness.status}
-              </span>
-              <span className="text-gray-600">•</span>
-              <span className="text-gray-900 font-semibold">
-                {mockBusiness.rating}
-              </span>
-              <div className="flex items-center gap-1">
-                {renderStars(mockBusiness.rating)}
-              </div>
-              <span className="text-blue-600 underline cursor-pointer font-medium">
-                {mockBusiness.reviewCount} reviews
-              </span>
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'Events':
+        return (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+              {EVENTS.map((e) => (
+                <EventCard key={e.tag} tag={e.tag} img={e.img} />
+              ))}
             </div>
           </div>
-
-          {/* Right side - Action buttons */}
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              onClick={handleFollow}
-              className="bg-blue-600 hover:bg-blue-700 text-white border-0 px-4 py-2"
-            >
-              <Plus className="w-4 h-4 mr-1" />
-              {isFollowing ? "Following" : "Follow"}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-blue-600 border-blue-600 hover:bg-blue-50 px-3 py-2"
-            >
-              <MessageCircle className="w-4 h-4 mr-1" />
-              Chat
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-blue-600 border-blue-600 hover:bg-blue-50 px-3 py-2"
-            >
-              <Phone className="w-4 h-4 mr-1" />
-              Call
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-blue-600 border-blue-600 hover:bg-blue-50 px-3 py-2"
-            >
-              <Share2 className="w-4 h-4 mr-1" />
-              Share
-            </Button>
+        );
+      case 'Home':
+      default:
+        return (
+          <div className="space-y-6">
+            {mockPosts.map((post, index) => (
+              <BusinessPost
+                key={index}
+                author={post.author}
+                content={post.content}
+                image={post.image}
+                experience={post.experience}
+              />
+            ))}
           </div>
+        );
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f7f8fa]">
+      {/* Cover with inline logo + title chip */}
+      <div className="relative">
+        <img
+          src={mockBusiness.bannerImage}
+          alt=""
+          className="h-64 w-full rounded-2xl object-cover"
+        />
+        {/* Dark overlay for better text contrast */}
+        <div className="absolute inset-0 bg-black/40 rounded-2xl"></div>
+        
+        <div className="absolute left-0 bottom-0 flex items-center ml-20 z-10">
+          <span className="rounded-md px-3 py-1 mb-2 text-xl font-bold ml-6 text-white drop-shadow-lg">
+            {mockBusiness.name}
+          </span>
+        </div>
+        {/* half inside the image, half outside */}
+        <div className="absolute left-2 bottom-2 translate-y-1/2 z-20 flex items-center gap-4">
+          <img
+            src={eventDp}
+            alt=""
+            className="h-24 w-24 rounded-xl border-4 border-white object-cover shadow-md"
+          />
         </div>
       </div>
 
-      {/* Navigation Bar */}
-      <div className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between">
-            <Button
-              variant="ghost"
-              onClick={handleBack}
-              className="text-gray-600 hover:text-gray-800"
-            >
-              ← Back to Businesses
-            </Button>
-            <nav className="flex space-x-8">
-  {navItems.map((item) => (
-    <button
-      key={item}
-      onClick={() => setActiveTab(item)}
-      className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-        activeTab === item
-          ? 'border-blue-500 text-blue-600'
-          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-      }`}
-    >
-      {item}
-    </button>
-  ))}
-</nav>
+      {/* Meta row + actions (one line, like Figma) */}
+      <div className="container mx-auto flex flex-wrap items-center gap-1 px-4 ml-20">
+        <div className="flex flex-wrap ml-5 items-center gap-1 text-sm text-gray-700">
+          <span className="inline-flex items-center">🍽️ {mockBusiness.category}</span>
+          <span>•</span>
+          <span>{mockBusiness.cuisine}</span>
+          <span>•</span>
+          <span className="inline-flex items-center gap-1 text-green-600">
+            <span className="inline-block h-2 w-2 rounded-full bg-green-600" /> {mockBusiness.status}
+          </span>
+          <span>•</span>
+          <span className="font-medium">{mockBusiness.rating}</span>
+          <span className="text-yellow-500">★★★★★</span>
+          <a href="#" className="underline">{mockBusiness.reviewCount} reviews</a>
+        </div>
+
+        <div className="mt-3 ml-36 flex flex-wrap gap-1">
+          <button 
+            onClick={handleFollow}
+            className="flex h-10 items-center gap-1 rounded-md bg-blue-600 px-4 text-sm font-semibold text-white"
+          >
+            <Plus size={14} /> {isFollowing ? 'Following' : 'Follow'}
+          </button>
+          <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
+            <MessageCircle size={18} className="text-purple-500" /> Chat
+          </button>
+          <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
+            <Phone size={18} /> Call
+          </button>
+          <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
+            <Share2 size={18} /> Share
+          </button>
+        </div>
+      </div>
+
+      {/* Tabs pill bar */}
+      <div className="container mx-auto mt-5 px-4">
+        <div className="flex justify-center">
+          <div className="flex flex-wrap items-center gap-1 rounded-full bg-gray-100 px-3 py-2">
+            {navItems.map((item) => (
+              <button
+                key={item.name}
+                onClick={() => handleTabChange(item.name)}
+                className={`h-8 rounded-full px-3 text-sm font-medium leading-none ${
+                  activeTab === item.name
+                    ? "bg-white text-blue-600 shadow"
+                    : "text-gray-700 hover:text-gray-900"
+                }`}
+              >
+                {item.name}
+              </button>
+            ))}
+
           </div>
         </div>
       </div>
 
 
       {/* Main Content */}
+
+      <div className="container mx-auto mt-6 px-4 pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Left Column - Tab Content */}
+          <div className="lg:col-span-2">
+            {renderTabContent()}
+
       <div className={`px-4 py-8 ${activeTab === 'News' ? '' : 'max-w-7xl mx-auto'}`}>
         {activeTab === 'News' ? (
           // Full-width layout for News
           <div className="w-full">
             <BusinessNews businessId={businessId} />
+
           </div>
         ) : (
           // 2-column layout for other tabs
