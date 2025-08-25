@@ -5,6 +5,8 @@ import { Image, Camera, Paperclip, Hash, Smile, Globe, Send, Users, Lock, Upload
 import { motion, AnimatePresence } from 'motion/react'
 import { useState, useRef } from 'react'
 
+// test for a new commit inside feature/business-jobs
+
 export function AddPost() {
   const [isExpanded, setIsExpanded] = useState(false)
   const [uploadType, setUploadType] = useState<'photo' | 'video' | null>(null)

@@ -90,7 +90,7 @@ function MainLayout() {
       >
         <Header sidebarState={sidebarState} />
         <main className="flex-1 px-4 py-8">
-          <div className={`w-full max-w-7xl mx-auto flex ${getColumnGap()}`}>
+          <div className={`w-full ${currentPage === 'business' ? '' : 'max-w-7xl mx-auto'} flex ${currentPage === 'business' ? '' : getColumnGap()}`}>
             {/* Main content column */}
             {currentPage === 'business-detail' ? (
               <div className="w-full">
@@ -99,19 +99,22 @@ function MainLayout() {
                   onBack={() => setCurrentPage('business')}
                 />
               </div>
+            ) : currentPage === 'business' ? (
+              // Business page - full width layout
+              <div className="w-full">
+                <Business onBusinessClick={(businessId) => {
+                  setSelectedBusinessId(businessId);
+                  setCurrentPage('business-detail');
+                }} />
+              </div>
             ) : (
+              // News feed - constrained layout
               <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
                 {currentPage === 'news-feed' && (
                   <>
                     <AddPost />
                     <Posts />
                   </>
-                )}
-                {currentPage === 'business' && (
-                  <Business onBusinessClick={(businessId) => {
-                    setSelectedBusinessId(businessId);
-                    setCurrentPage('business-detail');
-                  }} />
                 )}
               </div>
             )}
@@ -126,7 +129,7 @@ function MainLayout() {
           </div>
         </main>
       </div>
-      <MessagingWidget />
+      <MessagingWidget currentPage={currentPage} />
     </div>
   )
 }
