@@ -23,6 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { BusinessPost } from './BusinessPost';
+import { BusinessNews } from './BusinessNews';
 import { FiMapPin, FiCalendar, FiClock, FiLock } from "react-icons/fi";
 import eventDp from "../assets/EventDp.png";
 
@@ -262,7 +263,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
     }
   };
 
-  const handleTabChange = (tabName: string) => {
+  const handleTabChange = (tabName: 'Home' | 'Events' | 'Jobs' | 'News' | 'Projects' | 'Invite' | 'Subscription' | 'Members') => {
     setActiveTab(tabName);
   };
 
@@ -281,35 +282,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
     ));
   };
 
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case 'Events':
-        return (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
-              {EVENTS.map((e) => (
-                <EventCard key={e.tag} tag={e.tag} img={e.img} />
-              ))}
-            </div>
-          </div>
-        );
-      case 'Home':
-      default:
-        return (
-          <div className="space-y-6">
-            {mockPosts.map((post, index) => (
-              <BusinessPost
-                key={index}
-                author={post.author}
-                content={post.content}
-                image={post.image}
-                experience={post.experience}
-              />
-            ))}
-          </div>
-        );
-    }
-  };
+
 
   return (
     <div className="min-h-screen bg-[#f7f8fa]">
@@ -379,42 +352,33 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
           <div className="flex flex-wrap items-center gap-1 rounded-full bg-gray-100 px-3 py-2">
             {navItems.map((item) => (
               <button
-                key={item.name}
-                onClick={() => handleTabChange(item.name)}
+                key={item}
+                onClick={() => handleTabChange(item)}
                 className={`h-8 rounded-full px-3 text-sm font-medium leading-none ${
-                  activeTab === item.name
+                  activeTab === item
                     ? "bg-white text-blue-600 shadow"
                     : "text-gray-700 hover:text-gray-900"
                 }`}
               >
-                {item.name}
+                {item}
               </button>
             ))}
-
           </div>
         </div>
       </div>
 
 
       {/* Main Content */}
-
       <div className="container mx-auto mt-6 px-4 pb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column - Tab Content */}
-          <div className="lg:col-span-2">
-            {renderTabContent()}
-
-      <div className={`px-4 py-8 ${activeTab === 'News' ? '' : 'max-w-7xl mx-auto'}`}>
         {activeTab === 'News' ? (
           // Full-width layout for News
           <div className="w-full">
             <BusinessNews businessId={businessId} />
-
           </div>
         ) : (
           // 2-column layout for other tabs
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Column - User Content */}
+            {/* Left Column - Tab Content */}
             <div className="lg:col-span-2 space-y-6">
               {activeTab === 'Home' && (
                 <>
@@ -428,6 +392,15 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                     />
                   ))}
                 </>
+              )}
+              {activeTab === 'Events' && (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+                    {EVENTS.map((e) => (
+                      <EventCard key={e.tag} tag={e.tag} img={e.img} />
+                    ))}
+                  </div>
+                </div>
               )}
               {activeTab === 'Jobs' && (
                 <BusinessJobsTab businessId={businessId || '1'} jobs={mockJobs} />

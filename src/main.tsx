@@ -115,34 +115,18 @@ function MainLayout() {
                     <Posts />
                   </>
                 )}
-
-
-                {
-                  currentPage === "events" && (
-                    <EventsPage />
-                  )
-                  
-                }
-
-                {currentPage === 'business' && (
-                  <Business onBusinessClick={(businessId) => {
-                    setSelectedBusinessId(businessId);
-                    setCurrentPage('business-detail');
-                  }} />
-                )}
               </div>
-            )}
-            {/* Featured column - sticky positioned */}
-            {currentPage === 'news-feed' && (
-              <aside className="hidden lg:block w-96 flex-shrink-0">
-                <div className="sticky top-20">
-                  <FeaturedContent />
-                </div>
-              </aside>
-            )}
-
-          </div>
-
+              
+              {/* Featured column - sticky positioned */}
+              {currentPage === 'news-feed' && (
+                <aside className="hidden lg:block w-96 flex-shrink-0">
+                  <div className="sticky top-20">
+                    <FeaturedContent />
+                  </div>
+                </aside>
+              )}
+            </div>
+          )}
         </main>
       </div>
       <MessagingWidget currentPage={currentPage} />
