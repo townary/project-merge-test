@@ -21,13 +21,13 @@ interface AppSidebarProps {
   state: SidebarState;
   onStateChange: (state: SidebarState) => void;
   currentPage?: string;
-  onPageChange?: (page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch' | 'events') => void;
+  onPageChange?: (page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch') => void;
 }
 
 const navItems: Array<{
   name: string;
   icon: React.ComponentType<any>;
-  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch' | 'events';
+  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch';
 }> = [
   { name: 'News Feed', icon: Newspaper, page: 'news-feed' },
   { name: 'Marketplace', icon: Store, page: 'marketplace' },
@@ -35,8 +35,6 @@ const navItems: Array<{
   { name: 'Jobs', icon: Briefcase, page: 'jobs' },
   { name: 'Groups', icon: Users, page: 'groups' },
   { name: 'Watch', icon: Play, page: 'watch' },
-  { name: 'Events', icon: Play, page: 'events' },
-
 ]
 
 const exploreCounty = [
