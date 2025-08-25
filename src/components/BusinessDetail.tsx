@@ -24,6 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { BusinessPost } from "./BusinessPost";
 
+
 interface BusinessDetailProps {
   businessId?: string;
   onBack?: () => void;
@@ -141,6 +142,9 @@ const mockPosts = [
   },
 ];
 
+
+const navItems = ['Home', 'Events', 'Jobs', 'News', 'Projects', 'Invite', 'Subscription', 'Members'] as const;
+
 const mockJobs: Job[] = [
   {
     id: "1",
@@ -174,8 +178,11 @@ const mockJobs: Job[] = [
 
 
 
+
 export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
   const [isFollowing, setIsFollowing] = useState(false);
+  const [activeTab, setActiveTab] = useState<'Home' | 'Events' | 'Jobs' | 'News' | 'Projects' | 'Invite' | 'Subscription' | 'Members'>('Home');
+
 
   const [navItems, setNavItems] = useState([
   { name: "Home", active: true },
@@ -313,7 +320,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
             >
               ← Back to Businesses
             </Button>
-            <nav className="flex space-x-8">
+            {/* <nav className="flex space-x-8">
               {navItems.map((item) => (
                 <button
                   key={item.name}
@@ -334,34 +341,88 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                   {item.name}
                 </button>
               ))}
-            </nav>
+            </nav> */}
+            <nav className="flex space-x-8">
+  {navItems.map((item) => (
+    <button
+      key={item}
+      onClick={() => setActiveTab(item)}
+      className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+        activeTab === item
+          ? 'border-blue-500 text-blue-600'
+          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+      }`}
+    >
+      {item}
+    </button>
+  ))}
+</nav>
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column - User Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {navItems.find((i) => i.name === "Jobs")?.active ? (
-              <BusinessJobsTab businessId={mockBusiness.id} jobs={mockJobs} />
-            ) : (
-              <>
-                {mockPosts.map((post, index) => (
-                  <BusinessPost
-                    key={index}
-                    author={post.author}
-                    content={post.content}
-                    image={post.image}
-                    experience={post.experience}
-                  />
-                ))}
-              </>
-            )}
-          </div>
+
+      {/* {activeTab === 'News' ? (
+  // FULL WIDTH LAYOUT FOR NEWS TAB
+  <div className="w-full px-4 py-8">
+    <BusinessNews businessId={businessId} />
+  </div>
+) : (
+  // DEFAULT LAYOUT FOR OTHER TABS
+  <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8"> */}
+      {/* Left Column - User Content */}
+      {/* <div className="lg:col-span-2 space-y-6">
+        {mockPosts.map((post, index) => (
+          <BusinessPost
+            key={index}
+            author={post.author}
+            content={post.content}
+            image={post.image}
+            experience={post.experience}
+          />
+        ))}
+      </div> */}
+
+      {/* Right Column - Business Info */}
+      {/* <div className="space-y-4 sticky top-20"> */}
+        {/* ...About, Info, Menu, Reviews... */}
+      {/* </div>
+    </div>
+  </div>
+)} */}
+
+{/* Main Content */}
+<div className={`px-4 py-8 ${activeTab === 'News' ? '' : 'max-w-7xl mx-auto'}`}>
+  {activeTab === 'News' ? (
+    // Full-width layout for News
+    <div className="w-full">
+      <BusinessNews businessId={businessId} />
+    </div>
+  ) : (
+    // 2-column layout for other tabs
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {/* Left Column - User Content */}
+      <div className="lg:col-span-2 space-y-6">
+        {activeTab === 'Home' && (
+          <>
+            {mockPosts.map((post, index) => (
+              <BusinessPost
+                key={index}
+                author={post.author}
+                content={post.content}
+                image={post.image}
+                experience={post.experience}
+              />
+            ))}
+          </>
+        )}
+      </div>
+
+
 
           {/* Right Column - Business Info */}
+          {/* {activeTab !== 'News' && ( */}
           <div className="space-y-4 sticky top-20">
             {/* About Section */}
             <Card>
@@ -517,7 +578,9 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
               </CardContent>
             </Card>
           </div>
+        
         </div>
+  )}
       </div>
     </div>
   );
