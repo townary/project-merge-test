@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator
 } from "@/components/animate-ui/radix/dropdown-menu"
+import logoimg from './Assets/circle.png';
 
 export const SIDEBAR_WIDTH = '15rem';
 export const SIDEBAR_COLLAPSED_WIDTH = '4rem';
@@ -53,9 +54,9 @@ function LeftNavigation() {
     >
       {/* Top Icon */}
               <div className="p-3 flex justify-center">
-        <div className="w-10 h-10 bg-gradient-to-br rounded-xl flex items-center justify-center">
-          <img src="/new-removebg-preview.png" alt="Logo" />
-        </div>
+        <div className="w-6 h-6 rounded-xl flex items-center justify-center">
+    <img src={logoimg} alt="Logo" className="w-full h-full object-contain" />
+  </div>
       </div>
       
       {/* Navigation Icons - moved to bottom */}

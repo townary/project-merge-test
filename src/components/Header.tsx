@@ -33,7 +33,7 @@ export function Header({ sidebarState = 'open' }: HeaderProps) {
           
           {/* Left side - Navigation centered within feed column */}
           <div className="flex items-center justify-center max-w-2xl w-full">
-            <nav className="flex items-center gap-8">
+            <nav className="flex items-center gap-20">
               <Button 
                 variant="ghost" 
                 onClick={() => setActiveTab('for-you')}
