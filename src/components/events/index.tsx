@@ -54,16 +54,16 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3">
+    <div className="grid grid-cols-1 lg:grid-cols-3 bg-white">
       <div className="space-y-0 sticky top-5 col-span-2">
         <div className="container mx-auto mt-0 px-4">
           <div className="flex justify-center items-center">
             {/* Left Scroll Button */}
             <button
               onClick={() => scroll("left")}
-              className="h-7 rounded-full px-1 mx-2 text-sm border-blue-600 font-medium bg-white hover:text-blue-500 text-blue-600 border"
+              className="h-5 w-5 flex items-center justify-center rounded-full mx-2 border border-blue-600 bg-white text-blue-600 hover:text-blue-500"
             >
-              <FiChevronLeft size={20} />
+              <FiChevronLeft size={18} />
             </button>
 
             {/* Scrollable Nav */}
@@ -75,10 +75,10 @@ export default function EventsPage() {
                 <button
                   key={item}
                   onClick={() => handleTabChange(item)}
-                  className={`h-7 rounded-full px-4 text-sm font-medium leading-none whitespace-nowrap ${
+                  className={`h-7 rounded-full px-4 text-sm font-medium leading-none whitespace-nowrap border ${
                     activeTab === item
-                      ? "bg-white text-blue-600 border-blue-600 border"
-                      : "text-gray-700 hover:text-gray-900"
+                      ? "bg-white text-blue-600 border-blue-600"
+                      : "text-gray-700 border-gray-300 hover:text-gray-900"
                   }`}
                 >
                   {item}
@@ -89,9 +89,9 @@ export default function EventsPage() {
             {/* Right Scroll Button */}
             <button
               onClick={() => scroll("right")}
-              className="h-7 rounded-full px-1 mx-2 text-sm border-blue-600 font-medium bg-white hover:text-blue-500 text-blue-600 border"
+              className="h-5 w-5 flex items-center justify-center rounded-full mx-2 border border-blue-600 bg-white text-blue-600 hover:text-blue-500"
             >
-              <FiChevronRight size={20} />
+              <FiChevronRight size={18} />
             </button>
           </div>
         </div>

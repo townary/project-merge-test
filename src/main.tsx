@@ -107,7 +107,8 @@ function MainLayout() {
                 setCurrentPage('business-detail');
               }} />
             </div>
-          )  : currentPage ==='events'?<EventsPage/>: (
+          )  : currentPage ==='events'?
+          <div className='bg-white h-screen'><EventsPage/></div>: (
             // News feed - constrained layout
             <div className={`max-w-7xl mx-auto flex ${getColumnGap()}`}>
               <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>
