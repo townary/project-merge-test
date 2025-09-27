@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Banknote ,HeartHandshake ,CalendarDays, Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch, Building2 } from "lucide-react"
+import { Bell ,Banknote ,HeartHandshake ,CalendarDays, Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch, Building2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -28,7 +28,7 @@ interface AppSidebarProps {
 const navItems: Array<{
   name: string;
   icon: React.ComponentType<any>;
-  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch';
+  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' ;
 }> = [
   { name: 'Feed', icon: Newspaper, page: 'news-feed' },
   { name: 'Market', icon: Store, page: 'marketplace' },
@@ -37,6 +37,20 @@ const navItems: Array<{
   { name: 'Businesses', icon: Building2, page: 'business' },
   { name: 'Jobs', icon: Briefcase, page: 'jobs' },
   { name: 'Fundraising', icon: Banknote, page: 'groups' },
+ 
+]
+
+
+
+const navBelowItems: Array<{
+  name: string;
+  icon: React.ComponentType<any>;
+  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch';
+}> = [
+  { name: 'Notifications', icon: Bell, page: 'news-feed' },
+   { name: 'Messages', icon: MessageCircle, page: 'news-feed' },
+    { name: 'Requests', icon: Users, page: 'news-feed' },
+
  
 ]
 
@@ -82,32 +96,50 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
       </nav>
 
       <div className="mt-auto w-full">
-        <div className="flex flex-col items-center space-y-3 mb-4">
-          {/* Heart with notification */}
+        {/* <div className="flex flex-col items-center space-y-3 mb-4">
+          
           <div className="relative">
             <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-red-500 hover:bg-red-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-              <Heart className="w-5 h-5" />
-            </Button>
-            <Badge className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs min-w-6 h-6 flex items-center justify-center font-semibold shadow-lg border-2 border-white antialiased">
+              <Bell className="w-5 h-5" />
+            </Button> */}
+            {/* <Badge className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs min-w-6 h-6 flex items-center justify-center font-semibold shadow-lg border-2 border-white antialiased">
               14
-            </Badge>
-          </div>
+            </Badge> */}
+          {/* </div>
           
-          {/* Message */}
+          
           <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
             <MessageCircle className="w-5 h-5" />
           </Button>
           
-          {/* Groups */}
+         
           <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-green-500 hover:bg-green-50 hover:shadow-md transition-smooth rounded-xl antialiased">
             <Users className="w-5 h-5" />
           </Button>
           
-          {/* Globe */}
+         
           <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
             <Globe className="w-5 h-5" />
           </Button>
-        </div>
+        </div> */}
+
+
+         {navBelowItems.map((item) => (
+          <Button
+            key={item.name}
+            variant="ghost"
+            // onClick={() => onPageChange?.(item.page)}
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased ",
+              currentPage === item.page
+                ? "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+                : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+            )}
+          >
+            <item.icon className="h-5 w-5" />
+            <span className="leading-tight text-center">{item.name}</span>
+          </Button>
+        ))}
         
         {/* Profile Menu */}
         <div className="mb-4 px-2">
