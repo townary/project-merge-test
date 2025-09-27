@@ -11,9 +11,10 @@ import { Business } from './components/Business'
 import { BusinessDetail } from './components/BusinessDetail'
 import { Button } from './components/ui/button'
 import { Menu } from 'lucide-react'
+import EventsPage from './components/events'
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
-type CurrentPage = 'news-feed' | 'business' | 'business-detail';
+type CurrentPage = 'news-feed' | 'business' | 'business-detail' | 'events';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -89,6 +90,7 @@ function MainLayout() {
         style={{ marginLeft: getSidebarWidth() }}
       >
         <Header sidebarState={sidebarState} />
+        
         <main className="flex-1 px-4 py-8">
           {currentPage === 'business-detail' ? (
             <div className="w-full">
@@ -105,7 +107,7 @@ function MainLayout() {
                 setCurrentPage('business-detail');
               }} />
             </div>
-          ) : (
+          )  : currentPage ==='events'?<EventsPage/>: (
             // News feed - constrained layout
             <div className={`max-w-7xl mx-auto flex ${getColumnGap()}`}>
               <div className={`flex flex-col gap-6 max-w-2xl w-full transition-all duration-300 ${getContentMargin()}`}>

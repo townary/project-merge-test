@@ -1,96 +1,147 @@
-import * as React from "react"
-import { Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch, Building2 } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { 
+import * as React from "react";
+import {
+  Newspaper,
+  Store,
+  Briefcase,
+  Users,
+  Play,
+  ChevronDown,
+  ChevronLeft,
+  X,
+  Heart,
+  MessageCircle,
+  Globe,
+  GitBranch,
+  Building2,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
   DropdownMenuItem,
-  DropdownMenuSeparator
-} from "@/components/animate-ui/radix/dropdown-menu"
+  DropdownMenuSeparator,
+} from "@/components/animate-ui/radix/dropdown-menu";
 
-export const SIDEBAR_WIDTH = '15rem';
-export const SIDEBAR_COLLAPSED_WIDTH = '4rem';
-export const LEFT_NAV_WIDTH = '4rem';
+export const SIDEBAR_WIDTH = "15rem";
+export const SIDEBAR_COLLAPSED_WIDTH = "4rem";
+export const LEFT_NAV_WIDTH = "4rem";
 
-type SidebarState = 'open' | 'collapsed' | 'closed';
+type SidebarState = "open" | "collapsed" | "closed";
 
 interface AppSidebarProps {
   state: SidebarState;
   onStateChange: (state: SidebarState) => void;
   currentPage?: string;
-  onPageChange?: (page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch') => void;
+  onPageChange?: (
+    page:
+      | "news-feed"
+      | "business"
+      | "marketplace"
+      | "jobs"
+      | "events"
+      | "groups"
+      | "watch"
+  ) => void;
 }
 
 const navItems: Array<{
   name: string;
   icon: React.ComponentType<any>;
-  page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch';
+  page:
+    | "news-feed"
+    | "business"
+    | "marketplace"
+    | "jobs"
+    | "groups"
+    | "watch"
+    | "events";
 }> = [
-  { name: 'News Feed', icon: Newspaper, page: 'news-feed' },
-  { name: 'Marketplace', icon: Store, page: 'marketplace' },
-  { name: 'Business', icon: Building2, page: 'business' },
-  { name: 'Jobs', icon: Briefcase, page: 'jobs' },
-  { name: 'Groups', icon: Users, page: 'groups' },
-  { name: 'Watch', icon: Play, page: 'watch' },
-]
+  { name: "News Feed", icon: Newspaper, page: "news-feed" },
+  { name: "Marketplace", icon: Store, page: "marketplace" },
+  { name: "Business", icon: Building2, page: "business" },
+  { name: "Events", icon: Building2, page: "events" },
+
+  { name: "Jobs", icon: Briefcase, page: "jobs" },
+  { name: "Groups", icon: Users, page: "groups" },
+  { name: "Watch", icon: Play, page: "watch" },
+];
 
 const exploreCounty = [
-  { name: 'Visit Dubois County', abbr: 'UD' },
-  { name: 'Heart of Jasper', abbr: 'FT' },
-  { name: 'Mentors of Youth', abbr: 'UP' },
-  { name: 'Jasper City Hall', abbr: 'UP' },
-]
+  { name: "Visit Dubois County", abbr: "UD" },
+  { name: "Heart of Jasper", abbr: "FT" },
+  { name: "Mentors of Youth", abbr: "UP" },
+  { name: "Jasper City Hall", abbr: "UP" },
+];
 
 // Static Left Navigation Component
 function LeftNavigation() {
   return (
-    <div 
+    <div
       className="fixed top-0 left-0 z-40 flex flex-col h-screen bg-white antialiased"
       style={{ width: LEFT_NAV_WIDTH }}
     >
       {/* Top Icon */}
-              <div className="p-3 flex justify-center">
+      <div className="p-3 flex justify-center">
         <div className="w-10 h-10 bg-gradient-to-br rounded-xl flex items-center justify-center">
           <img src="/new-removebg-preview.png" alt="Logo" />
         </div>
       </div>
-      
+
       {/* Navigation Icons - moved to bottom */}
       <div className="flex flex-col items-center space-y-3 mt-auto mb-4">
         {/* Heart with notification */}
         <div className="relative">
-          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-red-500 hover:bg-red-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="w-11 h-11 text-gray-700 hover:text-red-500 hover:bg-red-50 hover:shadow-md transition-smooth rounded-xl antialiased"
+          >
             <Heart className="w-5 h-5" />
           </Button>
           <Badge className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs min-w-6 h-6 flex items-center justify-center font-semibold shadow-lg border-2 border-white antialiased">
             14
           </Badge>
         </div>
-        
+
         {/* Message */}
-        <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased"
+        >
           <MessageCircle className="w-5 h-5" />
         </Button>
-        
+
         {/* Groups */}
-        <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-green-500 hover:bg-green-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="w-11 h-11 text-gray-700 hover:text-green-500 hover:bg-green-50 hover:shadow-md transition-smooth rounded-xl antialiased"
+        >
           <Users className="w-5 h-5" />
         </Button>
-        
+
         {/* Globe */}
-        <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased"
+        >
           <Globe className="w-5 h-5" />
         </Button>
       </div>
-      
+
       {/* Profile Menu at Bottom */}
       <div className="mb-4 px-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="w-12 h-12 rounded-xl p-0 overflow-hidden hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
+            <Button
+              variant="ghost"
+              className="w-12 h-12 rounded-xl p-0 overflow-hidden hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all"
+            >
               <img
                 src="https://randomuser.me/api/portraits/men/32.jpg"
                 alt="Profile"
@@ -98,7 +149,11 @@ function LeftNavigation() {
               />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
+          <DropdownMenuContent
+            align="start"
+            side="right"
+            className="w-56 antialiased shadow-xl"
+          >
             <DropdownMenuItem>
               <div className="flex items-center gap-3">
                 <img
@@ -107,16 +162,26 @@ function LeftNavigation() {
                   className="w-8 h-8 rounded-full object-cover"
                 />
                 <div>
-                  <div className="font-semibold text-gray-900 antialiased">Kranthi</div>
-                  <div className="text-sm text-gray-600 antialiased">View profile</div>
+                  <div className="font-semibold text-gray-900 antialiased">
+                    Kranthi
+                  </div>
+                  <div className="text-sm text-gray-600 antialiased">
+                    View profile
+                  </div>
                 </div>
               </div>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-gray-800 antialiased">Settings</DropdownMenuItem>
-            <DropdownMenuItem className="text-gray-800 antialiased">Help & Support</DropdownMenuItem>
+            <DropdownMenuItem className="text-gray-800 antialiased">
+              Settings
+            </DropdownMenuItem>
+            <DropdownMenuItem className="text-gray-800 antialiased">
+              Help & Support
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-red-600 antialiased">Sign out</DropdownMenuItem>
+            <DropdownMenuItem className="text-red-600 antialiased">
+              Sign out
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -124,24 +189,29 @@ function LeftNavigation() {
   );
 }
 
-export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: AppSidebarProps) {
+export function AppSidebar({
+  state,
+  onStateChange,
+  currentPage,
+  onPageChange,
+}: AppSidebarProps) {
   const handleMinimizeClick = () => {
-    if (state === 'open') {
-      onStateChange('collapsed');
-    } else if (state === 'collapsed') {
-      onStateChange('open');
+    if (state === "open") {
+      onStateChange("collapsed");
+    } else if (state === "collapsed") {
+      onStateChange("open");
     }
   };
 
   const handleDoubleClick = () => {
-    onStateChange('closed');
+    onStateChange("closed");
   };
 
-  if (state === 'closed') {
+  if (state === "closed") {
     return <LeftNavigation />;
   }
 
-  const isCollapsed = state === 'collapsed';
+  const isCollapsed = state === "collapsed";
 
   return (
     <>
@@ -149,47 +219,60 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
       <aside
         className={cn(
           "hidden md:flex flex-col min-h-screen fixed top-0 z-30 transition-all duration-300 antialiased",
-          isCollapsed ? "w-16 bg-transparent" : "w-80 bg-gray-50/80 backdrop-blur-sm"
+          isCollapsed
+            ? "w-16 bg-transparent"
+            : "w-80 bg-gray-50/80 backdrop-blur-sm"
         )}
-        style={{ 
-          height: '100vh', 
+        style={{
+          height: "100vh",
           width: isCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH,
-          left: LEFT_NAV_WIDTH
+          left: LEFT_NAV_WIDTH,
         }}
       >
         {/* Header Section */}
-        <div className={cn(
-          isCollapsed 
-            ? "p-3 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 flex justify-center" 
-            : "px-6 py-2.5 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90"
-        )}>
-          <div className={cn(
-            "flex items-center",
-            isCollapsed ? "justify-center" : "justify-between"
-          )}>
+        <div
+          className={cn(
+            isCollapsed
+              ? "p-3 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 flex justify-center"
+              : "px-6 py-2.5 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90"
+          )}
+        >
+          <div
+            className={cn(
+              "flex items-center",
+              isCollapsed ? "justify-center" : "justify-between"
+            )}
+          >
             {!isCollapsed && (
               <div className="flex items-center gap-3">
-                
-                
                 {/* County Info */}
                 <div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="p-0 h-auto text-left font-semibold text-base text-gray-900 hover:bg-transparent flex items-center gap-2 transition-smooth antialiased">
+                      <Button
+                        variant="ghost"
+                        className="p-0 h-auto text-left font-semibold text-base text-gray-900 hover:bg-transparent flex items-center gap-2 transition-smooth antialiased"
+                      >
                         Dubois County
                         <ChevronDown className="h-3 w-3" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="antialiased">
-                      <DropdownMenuItem className="text-gray-800 antialiased">Dubois County</DropdownMenuItem>
-                      <DropdownMenuItem className="text-gray-800 antialiased">Other County</DropdownMenuItem>
+                      <DropdownMenuItem className="text-gray-800 antialiased">
+                        Dubois County
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="text-gray-800 antialiased">
+                        Other County
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                  <div className="text-gray-600 text-xs mt-0.5 font-medium antialiased">Jasper</div>
+                  <div className="text-gray-600 text-xs mt-0.5 font-medium antialiased">
+                    Jasper
+                  </div>
                 </div>
               </div>
             )}
-            
+
             {/* Toggle/Close Button */}
             <Button
               variant="ghost"
@@ -198,23 +281,29 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
               onDoubleClick={handleDoubleClick}
               className={cn(
                 "text-gray-600 hover:text-gray-800 rounded-lg transition-smooth antialiased",
-                isCollapsed ? "h-10 w-10 bg-white " : "h-7 w-7 hover:bg-gray-100 "
+                isCollapsed
+                  ? "h-10 w-10 bg-white "
+                  : "h-7 w-7 hover:bg-gray-100 "
               )}
-              title={state === 'open' ? 'Minimize sidebar (double-click to close)' : 'Expand sidebar (double-click to close)'}
+              title={
+                state === "open"
+                  ? "Minimize sidebar (double-click to close)"
+                  : "Expand sidebar (double-click to close)"
+              }
             >
-              <img 
+              <img
                 src="https://img.icons8.com/?size=100&id=7AV1RfsFfo4a&format=png&color=000000"
                 alt="Toggle"
                 className={cn(
                   "transition-transform duration-200",
                   isCollapsed ? "h-5 w-5" : "h-6 w-6",
-                  state === 'collapsed' && "rotate-180"
+                  state === "collapsed" && "rotate-180"
                 )}
               />
             </Button>
           </div>
         </div>
-        
+
         {/* Main Navigation - only show when not collapsed */}
         {!isCollapsed && (
           <nav className="flex flex-col py-4 px-3">
@@ -225,17 +314,19 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
                 onClick={() => onPageChange?.(item.page)}
                 className={cn(
                   "flex items-center gap-3 rounded-xl mb-2 font-semibold transition-smooth justify-start px-4 py-3 text-left w-full antialiased",
-                  currentPage === item.page ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100" : "text-gray-800 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+                  currentPage === item.page
+                    ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100"
+                    : "text-gray-800 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
                 )}
               >
                 <item.icon className="h-5 w-5" />
                 {item.name}
               </Button>
             ))}
-            
+
             {/* See More */}
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               className="flex items-center gap-3 justify-start px-4 py-3 text-left w-full rounded-xl mb-2 text-gray-800 font-semibold hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm transition-smooth antialiased"
             >
               <ChevronDown className="h-5 w-5" />
@@ -243,16 +334,18 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
             </Button>
           </nav>
         )}
-        
+
         {/* Explore County Section - only show when not collapsed */}
         {!isCollapsed && (
           <div className="px-3 py-4 flex-1">
-            <h3 className="text-sm font-semibold text-gray-700 mb-4 px-3 uppercase tracking-wide antialiased">Explore County</h3>
+            <h3 className="text-sm font-semibold text-gray-700 mb-4 px-3 uppercase tracking-wide antialiased">
+              Explore County
+            </h3>
             <div className="space-y-1">
               {exploreCounty.map((item) => (
-                <Button 
+                <Button
                   key={item.name}
-                  variant="ghost" 
+                  variant="ghost"
                   className="flex items-center gap-3 justify-start px-3 py-3 text-left w-full rounded-xl text-gray-800 font-medium hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm transition-smooth antialiased"
                 >
                   <span className="bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 text-xs font-bold w-8 h-8 rounded-lg flex items-center justify-center shadow-sm antialiased">
@@ -264,14 +357,14 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
             </div>
           </div>
         )}
-        
+
         {/* Indiana Dropdown at Bottom - only show when not collapsed */}
         {!isCollapsed && (
           <div className="px-3 py-4 mt-auto">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="w-full justify-between text-gray-800 font-semibold py-3 px-4 rounded-xl border-gray-300 hover:bg-gray-50 hover:text-gray-900 transition-smooth antialiased"
                 >
                   Indiana
@@ -279,17 +372,25 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-full antialiased">
-                <DropdownMenuItem className="text-gray-800 antialiased">Indiana</DropdownMenuItem>
-                <DropdownMenuItem className="text-gray-800 antialiased">Illinois</DropdownMenuItem>
-                <DropdownMenuItem className="text-gray-800 antialiased">Kentucky</DropdownMenuItem>
-                <DropdownMenuItem className="text-gray-800 antialiased">Ohio</DropdownMenuItem>
+                <DropdownMenuItem className="text-gray-800 antialiased">
+                  Indiana
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-gray-800 antialiased">
+                  Illinois
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-gray-800 antialiased">
+                  Kentucky
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-gray-800 antialiased">
+                  Ohio
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         )}
       </aside>
     </>
-  )
+  );
 }
 
-export { LeftNavigation } 
+export { LeftNavigation };

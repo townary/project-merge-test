@@ -75,7 +75,7 @@ export function Header({ sidebarState = 'open' }: HeaderProps) {
           
           {/* Right side - Search Bar matching featured column width */}
           <div className="hidden lg:block">
-            <div className="relative w-full">
+            <div className="relative ">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
               <Input
                 type="text"

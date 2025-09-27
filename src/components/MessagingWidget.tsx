@@ -17,7 +17,7 @@ import {
   Smile
 } from 'lucide-react'
 
-type CurrentPage = 'news-feed' | 'business' | 'business-detail';
+type CurrentPage = 'news-feed' | 'business' | 'business-detail'|'events';
 
 interface MessagingWidgetProps {
   currentPage?: CurrentPage;
