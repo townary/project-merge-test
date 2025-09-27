@@ -11,9 +11,9 @@ import {
 } from "react-icons/fi";
 import ImageEvent from "@/assets/events/imageEvents.png";
 import { Button } from "../ui/button";
-import { TrendingUp } from "lucide-react";
-import EventCardSponsored from "./sponsoredEventsCards";
+
 import EventRotator from "./sponsoredEventsCards";
+import BusinessesWithEvents from "./businessesWithActiveEvents";
 
 export default function EventsPage() {
   const [activeTab, setActiveTab] = useState<
@@ -132,7 +132,7 @@ export default function EventsPage() {
     },
   ];
 
-  const sponserEvents = [
+  const rotationevents = [
     {
       id: 1,
       artistName: "Alex Miller",
@@ -140,6 +140,8 @@ export default function EventsPage() {
       date: "Sept 5 • 7:30 PM",
       location: "Fiserv Forum",
       price: "From $39.23",
+      imageUrl:
+        "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
       showArrow: true,
     },
     {
@@ -147,9 +149,11 @@ export default function EventsPage() {
       artistName: "Taylor Swift",
       venue: "The Eras Tour",
       date: "Oct 12 • 8:00 PM",
-      location: "Madison Square Garden",
+      location: "Madison Square",
       price: "From $125.50",
-      showArrow: false,
+      imageUrl:
+        "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      showArrow: true,
     },
     {
       id: 3,
@@ -158,6 +162,8 @@ export default function EventsPage() {
       date: "Nov 20 • 7:00 PM",
       location: "Wembley Stadium",
       price: "From $75.00",
+      imageUrl:
+        "https://images.unsplash.com/photo-1571974599782-87624638275f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
       showArrow: true,
     },
   ];
@@ -204,7 +210,7 @@ export default function EventsPage() {
             alt={title}
             className="h-48 w-full object-cover rounded-t-lg"
           />
-          <button
+          <Button
             onClick={() => setLiked(!liked)}
             className="absolute right-3 top-3 rounded-full bg-white/80 p-1.5 shadow hover:bg-white"
           >
@@ -212,7 +218,7 @@ export default function EventsPage() {
               size={20}
               className={liked ? "text-red-500 fill-red-500" : "text-gray-700"}
             />
-          </button>
+          </Button>
         </div>
 
         {/* Content */}
@@ -321,6 +327,8 @@ export default function EventsPage() {
           </div>
         </div>
 
+        {/* popular events */}
+
         <div className="mx-6">
           <h1 className="text-2xl font-bold text-gray-900 my-4">
             Popular This Weekend
@@ -345,10 +353,22 @@ export default function EventsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1  py-2">
-            <EventRotator />
+            <EventRotator events={rotationevents} />
           </div>
         </div>
+
+
+           <div className="bg-[#F5FAFF] rounded-xl shadow-md border mt-4 border-blue-200  antialiased">
+          <div className="flex items-center p-3 ">
+            <p className="text-gray-600 text-lg">Businesses With Active Events</p>
+          </div>
+
+          <div className=" rounded-xl shadow-md   px-1 py-4 antialiased">
+          <BusinessesWithEvents />
+        </div>
+        </div>
       </div>
+      
     </div>
   );
 }
