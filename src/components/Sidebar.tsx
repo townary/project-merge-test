@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch, Building2 } from "lucide-react"
+import { Banknote ,HeartHandshake ,CalendarDays, Newspaper, Store, Briefcase, Users, Play, ChevronDown, ChevronLeft, X, Heart, MessageCircle, Globe, GitBranch, Building2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -24,17 +24,20 @@ interface AppSidebarProps {
   onPageChange?: (page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch') => void;
 }
 
+
 const navItems: Array<{
   name: string;
   icon: React.ComponentType<any>;
   page: 'news-feed' | 'business' | 'marketplace' | 'jobs' | 'groups' | 'watch';
 }> = [
-  { name: 'News Feed', icon: Newspaper, page: 'news-feed' },
-  { name: 'Marketplace', icon: Store, page: 'marketplace' },
-  { name: 'Business', icon: Building2, page: 'business' },
+  { name: 'Feed', icon: Newspaper, page: 'news-feed' },
+  { name: 'Market', icon: Store, page: 'marketplace' },
+   { name: 'Events', icon: CalendarDays, page: 'business' },
+    { name: 'Services', icon: HeartHandshake, page: 'business' },
+  { name: 'Businesses', icon: Building2, page: 'business' },
   { name: 'Jobs', icon: Briefcase, page: 'jobs' },
-  { name: 'Groups', icon: Users, page: 'groups' },
-  { name: 'Watch', icon: Play, page: 'watch' },
+  { name: 'Fundraising', icon: Banknote, page: 'groups' },
+ 
 ]
 
 const exploreCounty = [
@@ -45,80 +48,101 @@ const exploreCounty = [
 ]
 
 // Static Left Navigation Component
-function LeftNavigation() {
+type LeftNavigationProps = Pick<AppSidebarProps, 'currentPage' | 'onPageChange'>;
+
+function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
   return (
     <div 
       className="fixed top-0 left-0 z-40 flex flex-col h-screen bg-white antialiased"
       style={{ width: LEFT_NAV_WIDTH }}
     >
-      {/* Top Icon */}
-              <div className="p-3 flex justify-center">
+      <div className="p-3 flex justify-center">
         <div className="w-10 h-10 bg-gradient-to-br rounded-xl flex items-center justify-center">
           <img src="/new-removebg-preview.png" alt="Logo" />
         </div>
       </div>
-      
-      {/* Navigation Icons - moved to bottom */}
-      <div className="flex flex-col items-center space-y-3 mt-auto mb-4">
-        {/* Heart with notification */}
-        <div className="relative">
-          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-red-500 hover:bg-red-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-            <Heart className="w-5 h-5" />
+
+      <nav className="flex flex-col items-center gap-4 px-2 pt-2">
+        {navItems.map((item) => (
+          <Button
+            key={item.name}
+            variant="ghost"
+            onClick={() => onPageChange?.(item.page)}
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased",
+              currentPage === item.page
+                ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100"
+                : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+            )}
+          >
+            <item.icon className="h-5 w-5" />
+            <span className="leading-tight text-center">{item.name}</span>
           </Button>
-          <Badge className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs min-w-6 h-6 flex items-center justify-center font-semibold shadow-lg border-2 border-white antialiased">
-            14
-          </Badge>
+        ))}
+      </nav>
+
+      <div className="mt-auto w-full">
+        <div className="flex flex-col items-center space-y-3 mb-4">
+          {/* Heart with notification */}
+          <div className="relative">
+            <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-red-500 hover:bg-red-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+              <Heart className="w-5 h-5" />
+            </Button>
+            <Badge className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs min-w-6 h-6 flex items-center justify-center font-semibold shadow-lg border-2 border-white antialiased">
+              14
+            </Badge>
+          </div>
+          
+          {/* Message */}
+          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+            <MessageCircle className="w-5 h-5" />
+          </Button>
+          
+          {/* Groups */}
+          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-green-500 hover:bg-green-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+            <Users className="w-5 h-5" />
+          </Button>
+          
+          {/* Globe */}
+          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
+            <Globe className="w-5 h-5" />
+          </Button>
         </div>
         
-        {/* Message */}
-        <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-          <MessageCircle className="w-5 h-5" />
-        </Button>
-        
-        {/* Groups */}
-        <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-green-500 hover:bg-green-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-          <Users className="w-5 h-5" />
-        </Button>
-        
-        {/* Globe */}
-        <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-          <Globe className="w-5 h-5" />
-        </Button>
-      </div>
-      
-      {/* Profile Menu at Bottom */}
-      <div className="mb-4 px-2">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="w-12 h-12 rounded-xl p-0 overflow-hidden hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
-              <img
-                src="https://randomuser.me/api/portraits/men/32.jpg"
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
-            <DropdownMenuItem>
-              <div className="flex items-center gap-3">
+        {/* Profile Menu */}
+        <div className="mb-4 px-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="w-12 h-12 rounded-xl p-0 overflow-hidden hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
                 <img
                   src="https://randomuser.me/api/portraits/men/32.jpg"
                   alt="Profile"
-                  className="w-8 h-8 rounded-full object-cover"
+                  className="w-full h-full object-cover"
                 />
-                <div>
-                  <div className="font-semibold text-gray-900 antialiased">Kranthi</div>
-                  <div className="text-sm text-gray-600 antialiased">View profile</div>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
+              <DropdownMenuItem>
+                <div className="flex items-center gap-3">
+                  <img
+                    src="https://randomuser.me/api/portraits/men/32.jpg"
+                    alt="Profile"
+                    className="w-8 h-8 rounded-full object-cover"
+                  />
+                  <div>
+                    <div className="font-semibold text-gray-900 antialiased">Kranthi</div>
+                    <div className="text-sm text-gray-600 antialiased">View profile</div>
+                  </div>
                 </div>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-gray-800 antialiased">Settings</DropdownMenuItem>
-            <DropdownMenuItem className="text-gray-800 antialiased">Help & Support</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-red-600 antialiased">Sign out</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-gray-800 antialiased">Settings</DropdownMenuItem>
+              <DropdownMenuItem className="text-gray-800 antialiased">Help & Support</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-red-600 antialiased">Sign out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
     </div>
   );
@@ -138,14 +162,14 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
   };
 
   if (state === 'closed') {
-    return <LeftNavigation />;
+    return <LeftNavigation currentPage={currentPage} onPageChange={onPageChange} />;
   }
 
   const isCollapsed = state === 'collapsed';
 
   return (
     <>
-      <LeftNavigation />
+      <LeftNavigation currentPage={currentPage} onPageChange={onPageChange} />
       <aside
         className={cn(
           "hidden md:flex flex-col min-h-screen fixed top-0 z-30 transition-all duration-300 antialiased",
@@ -214,38 +238,9 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
             </Button>
           </div>
         </div>
-        
-        {/* Main Navigation - only show when not collapsed */}
-        {!isCollapsed && (
-          <nav className="flex flex-col py-4 px-3">
-            {navItems.map((item) => (
-              <Button
-                key={item.name}
-                variant="ghost"
-                onClick={() => onPageChange?.(item.page)}
-                className={cn(
-                  "flex items-center gap-3 rounded-xl mb-2 font-semibold transition-smooth justify-start px-4 py-3 text-left w-full antialiased",
-                  currentPage === item.page ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100" : "text-gray-800 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
-                )}
-              >
-                <item.icon className="h-5 w-5" />
-                {item.name}
-              </Button>
-            ))}
-            
-            {/* See More */}
-            <Button 
-              variant="ghost" 
-              className="flex items-center gap-3 justify-start px-4 py-3 text-left w-full rounded-xl mb-2 text-gray-800 font-semibold hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm transition-smooth antialiased"
-            >
-              <ChevronDown className="h-5 w-5" />
-              See More
-            </Button>
-          </nav>
-        )}
-        
+        {/* Primary navigation now lives in LeftNavigation */}
         {/* Explore County Section - only show when not collapsed */}
-        {!isCollapsed && (
+        {/* {!isCollapsed && (
           <div className="px-3 py-4 flex-1">
             <h3 className="text-sm font-semibold text-gray-700 mb-4 px-3 uppercase tracking-wide antialiased">Explore County</h3>
             <div className="space-y-1">
@@ -263,10 +258,10 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
               ))}
             </div>
           </div>
-        )}
+        )} */}
         
         {/* Indiana Dropdown at Bottom - only show when not collapsed */}
-        {!isCollapsed && (
+        {/* {!isCollapsed && (
           <div className="px-3 py-4 mt-auto">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -286,7 +281,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-        )}
+        )} */}
       </aside>
     </>
   )
