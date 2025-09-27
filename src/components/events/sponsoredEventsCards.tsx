@@ -92,7 +92,7 @@ const EventCardWithImage = ({
       className={`bg-white  shadow-md overflow-hidden border border-blue-400 max-w-sm ${className}`}
     >
       {/* Image Section */}
-      <div className="relative h-48 bg-gray-200 overflow-hidden">
+      <div className="relative h-48 bg-gray-200 overflow-hidden cursor-pointer">
         <img
           src={imageUrl}
           alt={`${artistName} at ${venue}`}

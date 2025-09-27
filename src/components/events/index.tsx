@@ -8,12 +8,16 @@ import {
   FiMapPin,
   FiLock,
   FiHeart,
+  FiX,
 } from "react-icons/fi";
 import ImageEvent from "@/assets/events/imageEvents.png";
 import { Button } from "../ui/button";
 
 import EventRotator from "./sponsoredEventsCards";
 import BusinessesWithEvents from "./businessesWithActiveEvents";
+import VolunteerOpportunities from "./volunteerOpportunities";
+import { ClockAlert, CrossIcon, EllipsisIcon } from "lucide-react";
+import { Close } from "@radix-ui/react-dialog";
 
 export default function EventsPage() {
   const [activeTab, setActiveTab] = useState<
@@ -357,18 +361,36 @@ export default function EventsPage() {
           </div>
         </div>
 
-
-           <div className="bg-[#F5FAFF] rounded-xl shadow-md border mt-4 border-blue-200  antialiased">
-          <div className="flex items-center p-3 ">
-            <p className="text-gray-600 text-lg">Businesses With Active Events</p>
+        <div className="bg-[#F5FAFF] rounded-xl shadow-md border mt-4 border-blue-200  antialiased">
+          <div className="flex items-center justify-between p-3 ">
+            <p className="text-gray-600 text-[16px] flex items-center">
+              Businesses With Events
+            </p>
+            <div className="gap-2 flex">
+             <Button  size='icon' aria-label='More options' className="hover:bg-gray-100 max-w-[30px] bg-white h-6 hover:shadow-sm rounded-xl antialiased">
+            <EllipsisIcon className=' text-gray-600' />
+          </Button>
+            <Button  size='icon' aria-label='More options' className="hover:bg-gray-100 max-w-[30px] bg-white h-6 hover:shadow-sm rounded-xl antialiased">
+            <FiX className=' text-gray-600' />
+          </Button>
+          </div>
           </div>
 
-          <div className=" rounded-xl shadow-md   px-1 py-4 antialiased">
-          <BusinessesWithEvents />
+          <div className=" rounded-none shadow-md   px-1 py-4 antialiased">
+            <BusinessesWithEvents />
+          </div>
         </div>
+
+        <div className="bg-[#F5FAFF] rounded-xl shadow-md border mt-4 border-blue-200  antialiased">
+          <div className="flex items-center p-3 ">
+            <p className="text-gray-600 text-lg">Volunteer Opportunities</p>
+          </div>
+
+          <div className=" p-4 antialiased">
+            <VolunteerOpportunities />
+          </div>
         </div>
       </div>
-      
     </div>
   );
 }
