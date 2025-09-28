@@ -1,34 +1,63 @@
-import { Separator } from "@/components/ui/separator";
+import { useState } from "react";
 import JobRow from "./JobRow";
-
+import JobDetailsModal from "./JobDetailsModal";
 import type { Job } from "./types";
 
-type BusinessJobsTabProps = {
-  businessId: string;
-  jobs: Job[];
+type JobDetailsData = Job & {
+  description: string;
+  responsibilities?: string[];
+  requirements?: string[];
+  benefitsList?: string[];
 };
 
+export default function BusinessJobsTab({
+  businessId,
+  jobs
+}:{ businessId: string; jobs: Job[] }) {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<JobDetailsData | null>(null);
 
+  const openJob = (job: Job) => {
+    // mock detail content for now
+    const details: JobDetailsData = {
+      ...job,
+      description:
+        "We are seeking a skilled and creative professional to join our team. You will collaborate with cross-functional teams and deliver excellent guest experiences.",
+      responsibilities: [
+        "Deliver great customer experience on the floor",
+        "Maintain product knowledge and presentation standards",
+        "Coordinate with kitchen/FOH for smooth service",
+      ],
+      requirements: [
+        "Strong communication skills",
+        "Availability on weekends",
+        "Prior hospitality experience is a plus",
+      ],
+      benefitsList: [
+        "Health insurance",
+        "Employee meals",
+        "Friendly team environment",
+      ],
+    };
+    setSelected(details);
+    setOpen(true);
+  };
 
-export default function BusinessJobsTab({ businessId, jobs }: BusinessJobsTabProps) {
   return (
-    <div className="space-y-4">
-      {/* small header to mirror figma spacing under the Business tabs */}
-      <div className="pt-2">
-        <Separator className="opacity-0" />
-      </div>
+    <div className="space-y-5">
+      {jobs.map(j => (
+        <div key={j.id} onClick={()=>openJob(j)} className="cursor-pointer">
+          <JobRow {...j} />
+        </div>
+      ))}
 
-      {jobs.length === 0 ? (
-        <div className="text-sm text-muted-foreground border rounded-xl p-8 text-center">
-          This business hasn’t posted any jobs yet.
-        </div>
-      ) : (
-        <div className="space-y-5">
-          {jobs.map(j => (
-            <JobRow key={j.id} {...j} onApply={(id)=>console.log("apply", id)} onShare={(id)=>console.log("share", id)} />
-          ))}
-        </div>
-      )}
+      <JobDetailsModal
+        open={open}
+        onOpenChange={setOpen}
+        job={selected}
+        otherJobs={jobs.filter(j => j.id !== selected?.id)}
+        onApply={(id)=>console.log("apply", id)}
+      />
     </div>
   );
 }
