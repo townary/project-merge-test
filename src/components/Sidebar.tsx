@@ -13,7 +13,7 @@ import {
 
 export const SIDEBAR_WIDTH = '15rem';
 export const SIDEBAR_COLLAPSED_WIDTH = '4rem';
-export const LEFT_NAV_WIDTH = '4rem';
+export const LEFT_NAV_WIDTH = '5rem';
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
 
@@ -67,7 +67,7 @@ type LeftNavigationProps = Pick<AppSidebarProps, 'currentPage' | 'onPageChange'>
 function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
   return (
     <div 
-      className="fixed top-0 left-0 z-40 flex flex-col h-screen bg-white antialiased"
+      className=" fixed top-0 left-0 z-40 flex flex-col  h-screen bg-white antialiased"
       style={{ width: LEFT_NAV_WIDTH }}
     >
       <div className="p-3 flex justify-center">
@@ -76,7 +76,8 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
         </div>
       </div>
 
-      <nav className="flex flex-col items-center gap-4 px-2 pt-2">
+      <nav className=" flex flex-col grow justify-between border-r border-gray-200">
+        <div className="flex flex-col items-center gap-4 px-2 pt-2">
         {navItems.map((item) => (
           <Button
             key={item.name}
@@ -93,9 +94,10 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
             <span className="leading-tight text-center">{item.name}</span>
           </Button>
         ))}
-      </nav>
+     </div>
+     
 
-      <div className="mt-auto w-full">
+      
         {/* <div className="flex flex-col items-center space-y-3 mb-4">
           
           <div className="relative">
@@ -123,8 +125,8 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
           </Button>
         </div> */}
 
-
-         {navBelowItems.map((item) => (
+<div className="flex flex-col items-center gap-4 px-2 pt-2">
+        {navBelowItems.map((item) => (
           <Button
             key={item.name}
             variant="ghost"
@@ -140,7 +142,11 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
             <span className="leading-tight text-center">{item.name}</span>
           </Button>
         ))}
-        
+</div>
+
+
+         </nav>
+        <div className="w-full h-100">
         {/* Profile Menu */}
         <div className="mb-4 px-2">
           <DropdownMenu>
