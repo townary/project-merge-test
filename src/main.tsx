@@ -17,6 +17,7 @@ import { BusinessDetail } from "./components/BusinessDetail";
 import { Button } from "./components/ui/button";
 import { Menu } from "lucide-react";
 import EventsPage from "./components/events";
+import { HeaderEvents } from "./components/events/eventsHeader";
 
 type SidebarState = "open" | "collapsed" | "closed";
 type CurrentPage = "news-feed" | "business" | "business-detail" | "events";
@@ -97,7 +98,7 @@ function MainLayout() {
         className="flex flex-col min-h-screen transition-all duration-300 antialiased"
         style={{ marginLeft: getSidebarWidth() }}
       >
-        <Header sidebarState={sidebarState} />
+        {currentPage !== "events" ? <Header sidebarState={sidebarState} />:<HeaderEvents/>}
 
         <main className="flex-1 px-4 py-8">
           {currentPage === "business-detail" ? (

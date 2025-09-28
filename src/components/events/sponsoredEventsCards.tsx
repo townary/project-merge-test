@@ -6,11 +6,7 @@ import { Button } from "../ui/button";
 const EventRotator = ({ events }: any) => {
   const [currentEventIndex, setCurrentEventIndex] = useState(0);
 
-  const nextEvent = () => {
-    setCurrentEventIndex((prevIndex) =>
-      prevIndex === events.length - 1 ? 0 : prevIndex + 1
-    );
-  };
+
 
   const prevEvent = () => {
     setCurrentEventIndex((prevIndex) =>
@@ -58,7 +54,7 @@ const EventRotator = ({ events }: any) => {
       </div>
 
       {/* Dot Indicators */}
-      <div className="flex space-x-2 mt-6">
+      <div className="flex space-x-2 my-3">
         {events.map((_: any, index: any) => (
           <button
             key={index}

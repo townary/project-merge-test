@@ -159,7 +159,7 @@ export function FilterSheet() {
         <Button 
           variant="ghost" 
           size="icon" 
-          className="ml-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 hover:shadow-sm rounded-xl transition-smooth antialiased"
+          className="ml-2 text-white bg-blue-600 hover:text-white hover:bg-blue-500 hover:shadow-sm rounded-xl transition-smooth antialiased"
         >
           <Filter className="h-5 w-5" />
         </Button>

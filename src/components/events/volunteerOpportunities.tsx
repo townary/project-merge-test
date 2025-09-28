@@ -60,7 +60,7 @@ const VolunteerOpportunities = ({
                     onClick={() => handleApply(opportunity.id)}
                     className="bg-white border border-blue-600 text-gray-500 px-2 py-1 rounded text-sm font-medium hover:bg-white-100 transition-colors duration-200"
                   >
-                    <FiBookmark size={24} />
+                    <FiBookmark color="blue" size={24} />
                   </Button>
                   <Button
                     onClick={() => handleApply(opportunity.id)}
