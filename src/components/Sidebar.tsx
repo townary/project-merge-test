@@ -77,7 +77,7 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
       </div>
 
       <nav className=" flex flex-col grow justify-between border-r border-gray-200">
-        <div className="flex flex-col items-center gap-4 px-2 pt-2">
+        <div className="flex flex-col items-center gap-1 h-sm:gap-4  px-2 pt-2">
         {navItems.map((item) => (
           <Button
             key={item.name}
@@ -125,7 +125,7 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
           </Button>
         </div> */}
 
-<div className="flex flex-col items-center gap-4 px-2 pt-2">
+<div className="flex flex-col items-center  gap-1 h-sm:gap-4    px-2 pt-2">
         {navBelowItems.map((item) => (
           <Button
             key={item.name}
@@ -146,19 +146,47 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
 
 
          </nav>
-        <div className="w-full h-100">
-        {/* Profile Menu */}
-        <div className="mb-4 px-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="w-12 h-12 rounded-xl p-0 overflow-hidden hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
-                <img
-                  src="https://randomuser.me/api/portraits/men/32.jpg"
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                />
+
+         {/* <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="flex items-center justify-center p-0 w-10 h-10 rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="Profile"
+                className="w-10 h-10 rounded-full object-cover"
+              />
               </Button>
-            </DropdownMenuTrigger>
+            </DropdownMenuTrigger> 
+            
+            
+            
+            
+              <DropdownMenuTrigger asChild>
+  <Button
+    variant="ghost"
+    className="hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all p-0 w-10 h-10 rounded-full overflow-hidden"
+  >
+    <img
+      src="https://randomuser.me/api/portraits/men/32.jpg"
+      alt="Profile"
+      className="w-full h-full object-cover rounded-full"
+    />
+  </Button>
+</DropdownMenuTrigger>
+            
+            */}
+        
+        {/* Profile Menu */}
+        <div className="my-4 px-2">
+          <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="flex items-center justify-center p-0 w-10 h-10 rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="Profile"
+                className="w-10 h-10 rounded-full object-cover"
+              />
+              </Button>
+            </DropdownMenuTrigger> 
             <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
               <DropdownMenuItem>
                 <div className="flex items-center gap-3">
@@ -182,7 +210,7 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
           </DropdownMenu>
         </div>
       </div>
-    </div>
+    
   );
 }
 

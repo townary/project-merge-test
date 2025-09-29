@@ -69,7 +69,12 @@ module.exports = {
   			'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
   			border: 'hsl(var(--sidebar-border))',
   			ring: 'hsl(var(--sidebar-ring))'
-  		}
+  		},
+		screens: {
+        "h-sm": { raw: "(min-height: 600px)" },
+        "h-md": { raw: "(min-height: 768px)" },
+        "h-lg": { raw: "(min-height: 1024px)" },
+      },
   	}
   },
   plugins: [require("tailwindcss-animate")],
