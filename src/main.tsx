@@ -27,11 +27,11 @@ function MainLayout() {
   const [selectedBusinessId, setSelectedBusinessId] = React.useState<string | null>(null);
   
   const getSidebarWidth = () => {
-    switch (sidebarState) {
-      case 'open':
-        return `calc(${LEFT_NAV_WIDTH} + ${SIDEBAR_WIDTH})`;
-      case 'collapsed':
-        return `calc(${LEFT_NAV_WIDTH} + ${SIDEBAR_COLLAPSED_WIDTH})`;
+    switch ('closed') {
+      // case 'open':
+      //   return `calc(${LEFT_NAV_WIDTH} + ${SIDEBAR_WIDTH})`;
+      // case 'collapsed':
+      //   return `calc(${LEFT_NAV_WIDTH} + ${SIDEBAR_COLLAPSED_WIDTH})`;
       case 'closed':
         return LEFT_NAV_WIDTH;
     }
@@ -85,7 +85,7 @@ function MainLayout() {
       )}
       
       <div
-        className="flex flex-col min-h-screen transition-all duration-300 antialiased"
+        className="flex flex-col min-h-screen transition-all duration-300 antialiased "
         style={{ marginLeft: getSidebarWidth() }}
       >
         <Header sidebarState={sidebarState} />

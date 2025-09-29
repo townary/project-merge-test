@@ -120,10 +120,7 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
             variant="ghost"
             // onClick={() => onPageChange?.(item.page)}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased",
-              currentPage === item.page
-                ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100"
-                : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased"
             )}
           >
             
@@ -148,10 +145,10 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
             variant="ghost"
             onClick={() => onPageChange?.(item.page)}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased",
-              currentPage === item.page
-                ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100"
-                : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased"
+              // currentPage === item.page
+              //   ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100"
+              //   : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
             )}
           >
             <item.icon className="h-5 w-5" />
@@ -279,7 +276,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
   return (
     <>
       <LeftNavigation currentPage={currentPage} onPageChange={onPageChange} />
-      <aside
+      {/* <aside
         className={cn(
           "hidden md:flex flex-col min-h-screen fixed top-0 z-30 transition-all duration-300 antialiased",
           isCollapsed ? "w-16 bg-transparent" : "w-80 bg-gray-50/80 backdrop-blur-sm"
@@ -290,7 +287,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
           left: LEFT_NAV_WIDTH
         }}
       >
-        {/* Header Section */}
+       
         <div className={cn(
           isCollapsed 
             ? "p-3 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 flex justify-center" 
@@ -304,7 +301,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
               <div className="flex items-center gap-3">
                 
                 
-                {/* County Info */}
+                
                 <div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -323,7 +320,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
               </div>
             )}
             
-            {/* Toggle/Close Button */}
+           
             <Button
               variant="ghost"
               size="icon"
@@ -347,51 +344,8 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
             </Button>
           </div>
         </div>
-        {/* Primary navigation now lives in LeftNavigation */}
-        {/* Explore County Section - only show when not collapsed */}
-        {/* {!isCollapsed && (
-          <div className="px-3 py-4 flex-1">
-            <h3 className="text-sm font-semibold text-gray-700 mb-4 px-3 uppercase tracking-wide antialiased">Explore County</h3>
-            <div className="space-y-1">
-              {exploreCounty.map((item) => (
-                <Button 
-                  key={item.name}
-                  variant="ghost" 
-                  className="flex items-center gap-3 justify-start px-3 py-3 text-left w-full rounded-xl text-gray-800 font-medium hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm transition-smooth antialiased"
-                >
-                  <span className="bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 text-xs font-bold w-8 h-8 rounded-lg flex items-center justify-center shadow-sm antialiased">
-                    {item.abbr}
-                  </span>
-                  {item.name}
-                </Button>
-              ))}
-            </div>
-          </div>
-        )} */}
         
-        {/* Indiana Dropdown at Bottom - only show when not collapsed */}
-        {/* {!isCollapsed && (
-          <div className="px-3 py-4 mt-auto">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-between text-gray-800 font-semibold py-3 px-4 rounded-xl border-gray-300 hover:bg-gray-50 hover:text-gray-900 transition-smooth antialiased"
-                >
-                  Indiana
-                  <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-full antialiased">
-                <DropdownMenuItem className="text-gray-800 antialiased">Indiana</DropdownMenuItem>
-                <DropdownMenuItem className="text-gray-800 antialiased">Illinois</DropdownMenuItem>
-                <DropdownMenuItem className="text-gray-800 antialiased">Kentucky</DropdownMenuItem>
-                <DropdownMenuItem className="text-gray-800 antialiased">Ohio</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        )} */}
-      </aside>
+      </aside> */}
     </>
   )
 }

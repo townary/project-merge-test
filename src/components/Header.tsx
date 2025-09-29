@@ -1,8 +1,15 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Search, Mic, Bell, MessageSquare, Settings } from 'lucide-react'
+import { Search, Mic, Bell, MessageSquare, Settings, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { FilterSheet } from './FilterSheet'
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+  DropdownMenuItem,
+  DropdownMenuSeparator
+} from "@/components/animate-ui/radix/dropdown-menu"
 
 type SidebarState = 'open' | 'collapsed' | 'closed';
 
@@ -97,7 +104,26 @@ export function Header({ sidebarState = 'open' }: HeaderProps) {
 
          {/* <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:g items-center">
            */}
-         
+         <div className="flex items-center gap-3 ml-2 mr-16">
+                
+                
+                
+                <div>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="p-0 h-6 text-left font-semibold text-base text-gray-900 hover:bg-transparent flex items-center gap-2 transition-smooth antialiased">
+                        Dubois County
+                        <ChevronDown className="" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="antialiased">
+                      <DropdownMenuItem className="text-gray-800 antialiased">Dubois County</DropdownMenuItem>
+                      <DropdownMenuItem className="text-gray-800 antialiased">Other County</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <div className="text-gray-600 text-xs  font-medium antialiased">Jasper</div>
+                </div>
+              </div>
           <div className="w-2/3">
             <nav className="flex gap-2">
               <Button 
