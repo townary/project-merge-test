@@ -1,7 +1,7 @@
-import { Button } from "../ui/button";
+import { Button } from "./ui/button";
 import { FiBookmark, FiMapPin } from "react-icons/fi";
 
-const VolunteerOpportunities = ({
+const VerticalList = ({
   title = "Volunteer Opportunities",
   opportunities = [
     {
@@ -38,7 +38,7 @@ const VolunteerOpportunities = ({
             className="border-b cursor-pointer bg-white rounded-none p-2 hover:shadow-md transition-shadow duration-200"
           >
             {/* Role - Bold heading as in design */}
-            <div className=" flex justify-between">
+            <div className=" flex justify-between gap-2">
               <h3 className="text-gray-900 font-bold text-base ">
                 {opportunity.role}
               </h3>
@@ -80,4 +80,4 @@ const VolunteerOpportunities = ({
   );
 };
 
-export default VolunteerOpportunities;
+export default VerticalList;

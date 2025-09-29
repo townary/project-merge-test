@@ -25,7 +25,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { BusinessPost } from './BusinessPost';
 import { BusinessNews } from './BusinessNews';
 import { FiMapPin, FiCalendar, FiClock, FiLock } from "react-icons/fi";
-import eventDp from "../assets/EventDp.png";
+import eventDp from "@/assets/EventDp.png";
 
 
 interface BusinessDetailProps {

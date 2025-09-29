@@ -15,8 +15,9 @@ import { Button } from "../ui/button";
 
 import EventRotator from "./sponsoredEventsCards";
 import BusinessesWithEvents from "./businessesWithActiveEvents";
-import VolunteerOpportunities from "./volunteerOpportunities";
 import { EllipsisIcon } from "lucide-react";
+import Carosellist from "../carosellist";
+import VerticalList from "../verticalList";
 
 export default function EventsPage() {
   const [activeCategory, setActiveCategory] = useState("Upcoming");
@@ -361,15 +362,15 @@ export default function EventsPage() {
           </h3>
           <div className="mt-2 flex items-center gap-2 text-xs text-gray-600 flex-wrap">
             <span className="flex items-center gap-1">
-              <FiCalendar className="text-blue-600" size={14} /> {date}
+              <FiCalendar className="text-gray-600" size={14} /> {date}
             </span>
             <span className="hidden sm:inline">•</span>
             <span className="flex items-center gap-1">
-              <FiClock className="text-blue-600" size={14} /> {time}
+              <FiClock className="text-gray-600" size={14} /> {time}
             </span>
             <span className="hidden sm:inline">•</span>
             <span className="flex items-center gap-1">
-              <FiMapPin className="text-blue-600" size={14} /> {location}
+              <FiMapPin className="text-gray-600" size={14} /> {location}
             </span>
           </div>
           <div className="mt-3 flex items-center justify-between">
@@ -389,47 +390,17 @@ export default function EventsPage() {
       <div className="col-span-1 lg:col-span-3">
         {/* Categories scroll bar */}
         <div className="container py-2 mx-auto px-2 sm:px-4">
-          <div className="flex justify-center items-center">
-            {/* Left Scroll Button (hidden on small screens) */}
-            <Button
-              onClick={() => scroll("left")}
-              className="hidden sm:flex h-6 w-6 items-center justify-center rounded-full mx-2 border border-blue-600 text-blue-600 bg-white hover:bg-transparent"
-            >
-              <FiChevronLeft size={16} />
-            </Button>
-
-            {/* Scrollable Nav */}
-            <div
-              ref={scrollRef}
-              className="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar max-w-full"
-            >
-              {navItems.map((item) => (
-                <button
-                  key={item}
-                  onClick={() => setActiveCategory(item)}
-                  className={`h-7 rounded-full px-3 sm:px-4 text-xs sm:text-sm font-medium whitespace-nowrap border ${
-                    activeCategory === item
-                      ? "bg-white text-blue-600 border-blue-600"
-                      : "text-gray-700 border-gray-300 hover:text-gray-900"
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-
-            {/* Right Scroll Button (hidden on small screens) */}
-            <Button
-              onClick={() => scroll("right")}
-              className="hidden sm:flex h-6 w-6 items-center justify-center rounded-full mx-2 border border-blue-600 text-blue-600 bg-white hover:bg-transparent"
-            >
-              <FiChevronRight size={16} />
-            </Button>
-          </div>
+          <Carosellist
+            scrollRef={scrollRef}
+            navItems={navItems}
+            scroll={scroll}
+            setActiveCategory={setActiveCategory}
+            activeCategory={activeCategory}
+          />
         </div>
 
         {/* Top filter options */}
-        <div className="flex flex-wrap justify-start mx-2 sm:mx-8 py-2 gap-2">
+        <div className="flex flex-wrap justify-'start mx-2 sm:mx-8 py-2 gap-2">
           {EVENTS_OPTIONS.map((option, idx) => (
             <button
               key={idx}
@@ -469,41 +440,7 @@ export default function EventsPage() {
 
       {/* Right Sidebar */}
       <div className="col-span-1 px-2 sm:px-0 space-y-4">
-        {/* Event Options */}
-        {showCardMyEvents&&
-        <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200 p-3">
-          <div className="flex justify-between items-center">
-          <h2 className="font-bold text-md text-gray-900">My Event Options</h2>
-              <div className="gap-2 flex justify-between">
-                <Button
-                  size="icon"
-                  aria-label="More options"
-                  className="hover:bg-gray-100 max-w-[30px] bg-white h-6 hover:shadow-sm rounded-xl"
-                >
-                  <EllipsisIcon className="text-gray-600" />
-                </Button>
-                <Button
-                  size="icon"
-                  aria-label="Close"
-                  onClick={() => setShowCardMyEvents(false)} // 🔹 hide when clicked
-                  className="hover:bg-gray-100 max-w-[30px] bg-white h-6 hover:shadow-sm rounded-xl"
-                >
-                  <FiX className="text-gray-600" />
-                </Button>
-              </div></div>
-          <div className="mt-3 space-y-2">
-            {EVENTS_OPTIONS.map((opt, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 p-2 rounded-md hover:bg-blue-50 cursor-pointer"
-              >
-                <opt.icon className="text-blue-600" size={18} />
-                <span className="text-gray-700 text-sm">{opt.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-}
+        <p className="text-gray-900 text-md sm:text-lg">Featured</p>
         {/* Sponsored Events */}
         {showCardSponsored && (
           <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
@@ -531,7 +468,7 @@ export default function EventsPage() {
             </div>
             <EventRotator
               events={[
-                    {
+                {
                   id: 1,
                   artistName: "sara ali",
                   venue: "Jackson Live &",
@@ -542,7 +479,7 @@ export default function EventsPage() {
                     "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=500&q=80",
                   showArrow: true,
                 },
-                    {
+                {
                   id: 1,
                   artistName: "shaheer ahmed",
                   venue: "Jackson Live &",
@@ -586,7 +523,7 @@ export default function EventsPage() {
                 <Button
                   size="icon"
                   aria-label="Close"
-                  onClick={() => setShowCardBusiness(false)} // 🔹 hide when clicked
+                  onClick={() => setShowCardBusiness(false)}
                   className="hover:bg-gray-100 max-w-[30px] bg-white h-6 hover:shadow-sm rounded-xl"
                 >
                   <FiX className="text-gray-600" />
@@ -598,13 +535,13 @@ export default function EventsPage() {
             </div>
           </div>
         )}
-        {showVolunteer&&
-        <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
-          <div className="flex items-center justify-between p-3">
-            <p className="text-gray-600 text-md sm:text-lg">
-              Volunteer Opportunities
-            </p>
-            <div className="gap-2 flex">
+        {showVolunteer && (
+          <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
+            <div className="flex items-center justify-between p-3">
+              <p className="text-gray-600 text-md sm:text-lg">
+                Volunteer Opportunities
+              </p>
+              <div className="gap-2 flex">
                 <Button
                   size="icon"
                   aria-label="More options"
@@ -621,12 +558,32 @@ export default function EventsPage() {
                   <FiX className="text-gray-600" />
                 </Button>
               </div>
+            </div>
+            <div className="p-3 sm:p-4">
+              <VerticalList
+                title="Job Listing"
+                opportunities={[
+                  {
+                    id: 1,
+                    role: "Guest Check-In",
+                    eventType: "Conferences Event",
+                    venue: "Fiserv Forum",
+                    date: "Sept 5th @ 7:30 PM",
+                    status: "apply",
+                  },
+                  {
+                    id: 2,
+                    role: "Room Attendant",
+                    eventType: "Conferences Event",
+                    venue: "Fiserv Forum",
+                    date: "Sept 5th @ 7:30 PM",
+                    status: "apply",
+                  },
+                ]}
+              />{" "}
+            </div>
           </div>
-          <div className="p-3 sm:p-4">
-            <VolunteerOpportunities />
-          </div>
-        </div>
-        }
+        )}
       </div>
     </div>
   );

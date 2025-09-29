@@ -113,9 +113,7 @@ const BusinessesWithEvents = ({
                   <h4 className="text-gray-900 font-medium text-sm truncate">
                     {business.name}
                   </h4>
-                  <p className="text-gray-500 text-xs truncate mt-1">
-                    {business.description}
-                  </p>
+                 
                 </div>
               </div>
 

@@ -1,8 +1,8 @@
 import React from 'react';
-import image1 from './Assets/newspageimg1.jpg';
-import image2 from './Assets/newspageimg2.jpg';
-import image3 from './Assets/newspageimg3.jpg';
-import image4 from './Assets/newspageimg4.jpg';
+import image1 from '@/Assets/newspageimg1.jpg';
+import image2 from '@/Assets/newspageimg2.jpg';
+import image3 from '@/Assets/newspageimg3.jpg';
+import image4 from '@/Assets/newspageimg4.jpg';
 
 interface BusinessNewsProps {
   businessId?: string;
