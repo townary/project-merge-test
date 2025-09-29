@@ -55,6 +55,15 @@ const navBelowItems: Array<{
  
 ]
 
+const navProfileItems: Array<{
+  name: string;
+  page: 'profile' | 'settings' | 'help';
+}> = [
+  { name: 'Profile', page: 'profile' },
+  { name: 'Settings', page: 'settings' },
+  { name: 'Help', page: 'help' },
+];
+
 const exploreCounty = [
   { name: 'Visit Dubois County', abbr: 'UD' },
   { name: 'Heart of Jasper', abbr: 'FT' },
@@ -66,6 +75,9 @@ const exploreCounty = [
 type LeftNavigationProps = Pick<AppSidebarProps, 'currentPage' | 'onPageChange'>;
 
 function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
+ const [showProfileMenu, setShowProfileMenu] = React.useState(false);
+
+
   return (
     <div 
       className=" fixed top-0 left-0 z-40 flex flex-col  h-screen bg-white antialiased"
@@ -78,6 +90,57 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
       </div>
 
       <nav className=" flex flex-col grow justify-between border-r border-gray-200">
+
+{  showProfileMenu === true ? (
+      //  <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
+      //         <DropdownMenuItem>
+      //           <div className="flex items-center gap-3">
+      //             <img
+      //               src="https://randomuser.me/api/portraits/men/32.jpg"
+      //               alt="Profile"
+      //               className="w-8 h-8 rounded-full object-cover"
+      //             />
+      //             <div>
+      //               <div className="font-semibold text-gray-900 antialiased">Kranthi</div>
+      //               <div className="text-sm text-gray-600 antialiased">View profile</div>
+      //             </div>
+      //           </div>
+      //         </DropdownMenuItem>
+      //         <DropdownMenuSeparator />
+      //         <DropdownMenuItem className="text-gray-800 antialiased">Settings</DropdownMenuItem>
+      //         <DropdownMenuItem className="text-gray-800 antialiased">Help & Support</DropdownMenuItem>
+      //         <DropdownMenuSeparator />
+      //         <DropdownMenuItem className="text-red-600 antialiased">Sign out</DropdownMenuItem>
+      //       </DropdownMenuContent>
+  
+   <div className="flex flex-col items-center gap-1 h-sm:gap-4  px-2 pt-2">
+        {navProfileItems.map((item) => (
+          <Button
+            key={item.name}
+            variant="ghost"
+            // onClick={() => onPageChange?.(item.page)}
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 w-full text-[11px] font-semibold tracking-tight transition-smooth antialiased",
+              currentPage === item.page
+                ? "bg-blue-50 text-blue-700 shadow-md border border-blue-100"
+                : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 hover:shadow-sm"
+            )}
+          >
+            
+            <span className="leading-tight text-center">{item.name}</span>
+          </Button>
+        ))}
+     </div>
+
+  
+  
+    ) : 
+
+     
+
+  (
+  <>
+     
         <div className="flex flex-col items-center gap-1 h-sm:gap-4  px-2 pt-2">
         {navItems.map((item) => (
           <Button
@@ -99,32 +162,7 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
      
 
       
-        {/* <div className="flex flex-col items-center space-y-3 mb-4">
-          
-          <div className="relative">
-            <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-red-500 hover:bg-red-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-              <Bell className="w-5 h-5" />
-            </Button> */}
-            {/* <Badge className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs min-w-6 h-6 flex items-center justify-center font-semibold shadow-lg border-2 border-white antialiased">
-              14
-            </Badge> */}
-          {/* </div>
-          
-          
-          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-            <MessageCircle className="w-5 h-5" />
-          </Button>
-          
-         
-          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-green-500 hover:bg-green-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-            <Users className="w-5 h-5" />
-          </Button>
-          
-         
-          <Button variant="ghost" size="icon" className="w-11 h-11 text-gray-700 hover:text-blue-500 hover:bg-blue-50 hover:shadow-md transition-smooth rounded-xl antialiased">
-            <Globe className="w-5 h-5" />
-          </Button>
-        </div> */}
+  
 
 <div className="flex flex-col items-center  gap-1 h-sm:gap-4    px-2 pt-2">
         {navBelowItems.map((item) => (
@@ -146,7 +184,11 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
 </div>
 
 
-         </nav>
+     </>  
+
+      )
+ }
+  </nav>
 
          {/* <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center justify-center p-0 w-10 h-10 rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
@@ -179,16 +221,16 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
         {/* Profile Menu */}
         <div className="my-4 px-2">
           <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center justify-center  rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
+          {/* <DropdownMenuTrigger asChild> */}
+              <Button   onClick={() => setShowProfileMenu((prev) => !prev)} variant="ghost" className="flex items-center justify-center  rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
               <img
                 src="https://randomuser.me/api/portraits/men/32.jpg"
                 alt="Profile"
                 className=" rounded-full object-cover"
               />
               </Button>
-            </DropdownMenuTrigger> 
-            <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
+            {/* </DropdownMenuTrigger>  */}
+            {/* <DropdownMenuContent align="start" side="right" className="w-56 antialiased shadow-xl">
               <DropdownMenuItem>
                 <div className="flex items-center gap-3">
                   <img
@@ -207,7 +249,7 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
               <DropdownMenuItem className="text-gray-800 antialiased">Help & Support</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="text-red-600 antialiased">Sign out</DropdownMenuItem>
-            </DropdownMenuContent>
+            </DropdownMenuContent> */}
           </DropdownMenu>
         </div>
       </div>
