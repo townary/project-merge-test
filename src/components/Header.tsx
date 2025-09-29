@@ -1,6 +1,6 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Search, Mic, Bell, MessageSquare, Settings, ChevronDown } from 'lucide-react'
+import { Search, Mic, Bell, MessageSquare, Settings, ChevronDown, ListFilter } from 'lucide-react'
 import { useState } from 'react'
 import { FilterSheet } from './FilterSheet'
 import { 
@@ -32,8 +32,8 @@ export function Header({ sidebarState = 'open' }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 antialiased">
-      <div className={`flex flex-row h-16 items-center border-b border-gray-200 `}>
+    <header className="border-b border-gray-200 sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 antialiased">
+      <div className={`flex flex-row h-16 items-center  `}>
         
        
         {/* <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 items-center">
@@ -172,7 +172,7 @@ export function Header({ sidebarState = 'open' }: HeaderProps) {
               <Input
                 type="text"
                 placeholder="Search with AI ✨"
-                className="pl-11 pr-11 rounded-full bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:shadow-md text-sm h-10 w-full transition-smooth antialiased text-gray-900 placeholder:text-gray-500 shadow-sm"
+                className="pl-11 pr-11 rounded-sm bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:shadow-md text-sm h-10 w-full transition-smooth antialiased text-gray-900 placeholder:text-gray-500 shadow-sm"
               />
               <Button 
                 variant="ghost" 

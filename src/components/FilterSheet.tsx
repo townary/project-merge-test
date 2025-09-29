@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { Filter, X } from 'lucide-react'
+import { Filter,ListFilter , X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
@@ -159,9 +159,9 @@ export function FilterSheet() {
         <Button 
           variant="ghost" 
           size="icon" 
-          className="ml-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 hover:shadow-sm rounded-xl transition-smooth antialiased"
+          className="ml-2 mr-2 text-white rounded-sm bg-[#1A73E9] hover:text-gray-800 hover:bg-gray-100 hover:shadow-sm  transition-smooth antialiased"
         >
-          <Filter className="h-5 w-5" />
+          <ListFilter className="h-5 w-5" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-[400px] sm:w-[450px] overflow-y-auto">
