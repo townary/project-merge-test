@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator
 } from "@/components/animate-ui/radix/dropdown-menu"
+import  Avatar  from "./Assets/Topbar/Avatar.svg"
 
 export const SIDEBAR_WIDTH = '15rem';
 export const SIDEBAR_COLLAPSED_WIDTH = '4rem';
@@ -70,9 +71,9 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
       className=" fixed top-0 left-0 z-40 flex flex-col  h-screen bg-white antialiased"
       style={{ width: LEFT_NAV_WIDTH }}
     >
-      <div className="p-3 flex justify-center">
+      <div className=" p-3 flex justify-center border-b border-gray-200">
         <div className="w-10 h-10 bg-gradient-to-br rounded-xl flex items-center justify-center">
-          <img src="/new-removebg-preview.png" alt="Logo" />
+          <img src={Avatar} alt="Logo" />
         </div>
       </div>
 
@@ -251,7 +252,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
         <div className={cn(
           isCollapsed 
             ? "p-3 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 flex justify-center" 
-            : "px-6 py-2.5 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90"
+            : "px-6 py-3 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 border-b border-gray-200"
         )}>
           <div className={cn(
             "flex items-center",
@@ -265,9 +266,9 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
                 <div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="p-0 h-auto text-left font-semibold text-base text-gray-900 hover:bg-transparent flex items-center gap-2 transition-smooth antialiased">
+                      <Button variant="ghost" className="p-0 h-6 text-left font-semibold text-base text-gray-900 hover:bg-transparent flex items-center gap-2 transition-smooth antialiased">
                         Dubois County
-                        <ChevronDown className="h-3 w-3" />
+                        <ChevronDown className="" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="antialiased">
@@ -275,7 +276,7 @@ export function AppSidebar({ state, onStateChange, currentPage, onPageChange }: 
                       <DropdownMenuItem className="text-gray-800 antialiased">Other County</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                  <div className="text-gray-600 text-xs mt-0.5 font-medium antialiased">Jasper</div>
+                  <div className="text-gray-600 text-xs  font-medium antialiased">Jasper</div>
                 </div>
               </div>
             )}
