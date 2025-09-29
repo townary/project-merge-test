@@ -179,11 +179,11 @@ function LeftNavigation({ currentPage, onPageChange }: LeftNavigationProps) {
         <div className="my-4 px-2">
           <DropdownMenu>
           <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center justify-center p-0 w-10 h-10 rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
+              <Button variant="ghost" className="flex items-center justify-center  rounded-full hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 hover:shadow-lg transition-all">
               <img
                 src="https://randomuser.me/api/portraits/men/32.jpg"
                 alt="Profile"
-                className="w-10 h-10 rounded-full object-cover"
+                className=" rounded-full object-cover"
               />
               </Button>
             </DropdownMenuTrigger> 
