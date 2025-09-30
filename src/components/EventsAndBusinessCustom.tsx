@@ -22,9 +22,9 @@ export function EventsbusinessHeaderCustomized({ sidebarState = "open", currentP
   const getGridLayout = () => {
     if (currentPage === "events") {
       return {
-        gridCols: "lg:grid-cols-4",
-        navCols: "col-span-3",
-        searchCols: "col-span-1",
+        gridCols: "lg:grid-cols-6",
+        navCols: "col-span-4",
+        searchCols: "col-span-2",
       };
     } else if (currentPage === "business") {
       return {
@@ -43,7 +43,7 @@ export function EventsbusinessHeaderCustomized({ sidebarState = "open", currentP
 
   const layout = getGridLayout();
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/90 antialiased">
+    <header className="sticky top-0 z-50 w-full  backdrop-blur-md supports-[backdrop-filter]:bg-white/90 antialiased">
       <div className={`flex h-16 items-center ${getHeaderPadding()}`}>
         <div className={`w-full grid ${layout.gridCols} gap-8 items-center`}>
           <div

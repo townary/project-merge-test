@@ -1,19 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Button } from "../ui/button";
 
- export const SuggestedBusiness = ({
-  businesses 
-}:any) => {
+export const SuggestedBusiness = ({ businesses }: any) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const itemsPerPage = 3; // ✅ show 3 per row
+  const [itemsPerPage, setItemsPerPage] = useState(1);
+
+  // ✅ Dynamically update items per page on resize
+  useEffect(() => {
+    const updateItemsPerPage = () => {
+      if (window.innerWidth < 640) {
+        setItemsPerPage(1); // mobile
+      } else if (window.innerWidth < 1024) {
+        setItemsPerPage(1); // tablet
+      } else {
+        setItemsPerPage(2); // desktop
+      }
+    };
+
+    updateItemsPerPage();
+    window.addEventListener("resize", updateItemsPerPage);
+
+    return () => window.removeEventListener("resize", updateItemsPerPage);
+  }, []);
 
   const toggleFollow = (id: number) => {
     console.log(`Toggled follow for business ${id}`);
   };
 
   const nextSlide = () => {
-    setCurrentIndex((prevIndex:number) =>
+    setCurrentIndex((prevIndex: number) =>
       prevIndex + itemsPerPage >= businesses.length
         ? 0
         : prevIndex + itemsPerPage
@@ -21,7 +37,7 @@ import { Button } from "../ui/button";
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prevIndex:any) =>
+    setCurrentIndex((prevIndex: number) =>
       prevIndex - itemsPerPage < 0
         ? businesses.length - itemsPerPage
         : prevIndex - itemsPerPage
@@ -34,24 +50,30 @@ import { Button } from "../ui/button";
   );
 
   return (
-    <div className="">
+    <div className="w-full">
       {/* Carousel Container */}
       <div className="flex items-center justify-between">
         {/* Left Chevron */}
         <button
           onClick={prevSlide}
-          className="p-0 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors duration-200 border border-blue-400"
-          aria-label="Previous event"
-        >
-          <FiChevronLeft size={24} color="blue" />
+            className="p-[2px] bg-white rounded-full shadow-md hover:bg-gray-50 border border-blue-600"
+                 aria-label="Previous product"
+               >
+        
+          <FiChevronLeft size={20} className="text-blue-700" />
         </button>
 
         {/* Businesses Grid */}
-        <div className="flex-1 p-1 grid grid-cols-3 gap-5">
-          {visibleBusinesses.map((business:any) => (
+        <div
+          className="flex-1 p-1 grid gap-4"
+          style={{
+            gridTemplateColumns: `repeat(${itemsPerPage}, minmax(0, 1fr))`,
+          }}
+        >
+          {visibleBusinesses.map((business: any) => (
             <div
               key={business.id}
-              className="flex flex-col border cursor-pointer border-blue-400 items-center justify-between p-4 hover:bg-gray-50  transition-colors duration-200"
+              className="flex flex-col border cursor-pointer border-blue-400 items-center justify-between p-4 hover:bg-gray-50 rounded-none transition-colors duration-200"
             >
               {/* Avatar */}
               <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-2">
@@ -61,7 +83,7 @@ import { Button } from "../ui/button";
               </div>
 
               {/* Business Info */}
-              <h4 className="text-gray-900 font-medium text-[13px] truncate px-3">
+              <h4 className="text-gray-900 font-medium  xl:text-sm text-center break-words max-w-[120px]">
                 {business.name}
               </h4>
 
@@ -83,10 +105,10 @@ import { Button } from "../ui/button";
         {/* Right Chevron */}
         <button
           onClick={nextSlide}
-          className="p-0 mx-1 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors duration-200 border border-blue-400"
+          className="p-[2px] mx-1 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors duration-200 border border-blue-400"
           aria-label="Next event"
         >
-          <FiChevronRight size={24} color="blue" />
+          <FiChevronRight size={20} className="text-blue-700" />
         </button>
       </div>
 

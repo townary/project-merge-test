@@ -59,7 +59,7 @@ const EventRotator = ({ events }: any) => {
           <button
             key={index}
             onClick={() => setCurrentEventIndex(index)}
-            className={`w-2 h-2 rounded-full transition-all duration-200 ${
+            className={`w-[6px] h-[6px] rounded-full transition-all duration-200 ${
               index === currentEventIndex
                 ? "bg-blue-600 scale-125"
                 : "bg-gray-300 hover:bg-gray-400"

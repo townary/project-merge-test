@@ -93,44 +93,45 @@ const BusinessesWithEvents = ({
         </button>
 
         {/* Businesses Grid */}
-        <div className="flex-1 p-1 grid grid-cols-2 gap-4">
-          {visibleBusinesses.map((business) => (
-            <div
-              key={business.id}
-              className="flex flex-col border cursor-pointer border-blue-400 items-center justify-between p-4 hover:bg-gray-50 rounded-sm transition-colors duration-200"
-            >
-              {/* Avatar and Info */}
-              <div className="flex items-center flex-col space-y-2">
-                {/* Avatar */}
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">
-                    {business.avatar}
-                  </span>
-                </div>
-
-                {/* Business Info */}
-                <div className="text-center">
-                  <h4 className="text-gray-900 font-medium text-sm truncate">
-                    {business.name}
-                  </h4>
-                 
-                </div>
-              </div>
-
-              {/* Follow Button */}
-              <Button
-                onClick={() => toggleFollow(business.id)}
-                className={`mt-3 px-2 py-0 rounded-none text-xs font-medium transition-all duration-200 ${
-                  business.isFollowing
-                    ? "bg-gray-200 text-gray-700 hover:bg-gray-300"
-                    : "bg-blue-600 text-white hover:bg-blue-700"
-                }`}
-              >
-                {business.isFollowing ? "Following" : "Follow"}
-              </Button>
-            </div>
-          ))}
+      {/* Businesses Grid */}
+<div className="flex-1 p-1 grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+  {visibleBusinesses.map((business) => (
+    <div
+      key={business.id}
+      className="flex flex-col border cursor-pointer border-blue-400 items-center justify-between p-4 hover:bg-gray-50 rounded-sm transition-colors duration-200"
+    >
+      {/* Avatar and Info */}
+      <div className="flex items-center flex-col space-y-2">
+        {/* Avatar */}
+        <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+          <span className="text-white font-bold text-sm">
+            {business.avatar}
+          </span>
         </div>
+
+        {/* Business Info */}
+        <div className="text-center">
+          <h4 className="text-gray-900 font-medium text-sm truncate w-28">
+            {business.name}
+          </h4>
+        </div>
+      </div>
+
+      {/* Follow Button */}
+      <Button
+        onClick={() => toggleFollow(business.id)}
+        className={`mt-3 px-2 py-0 rounded-none text-xs font-medium transition-all duration-200 ${
+          business.isFollowing
+            ? "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            : "bg-blue-600 text-white hover:bg-blue-700"
+        }`}
+      >
+        {business.isFollowing ? "Following" : "Follow"}
+      </Button>
+    </div>
+  ))}
+</div>
+
 
         {/* Right Chevron */}
         <button
@@ -150,7 +151,7 @@ const BusinessesWithEvents = ({
           <button
             key={index}
             onClick={() => setCurrentIndex(index * itemsPerPage)}
-            className={`w-2 h-2 rounded-full transition-all duration-200 ${
+            className={`w-[6px] h-[6px] rounded-full transition-all duration-200 ${
               index === Math.floor(currentIndex / itemsPerPage)
                 ? "bg-blue-600 scale-125"
                 : "bg-gray-300 hover:bg-gray-400"
@@ -160,11 +161,7 @@ const BusinessesWithEvents = ({
         ))}
       </div>
 
-      {/* Page Counter */}
-      <div className="text-center mt-2 text-sm text-gray-500">
-        {Math.floor(currentIndex / itemsPerPage) + 1} of{" "}
-        {Math.ceil(businesses.length / itemsPerPage)}
-      </div>
+      
     </div>
   );
 };

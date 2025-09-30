@@ -43,7 +43,6 @@ export default function EventsPage() {
   ];
   // inside EventsPage component
   const [showCardBusiness, setShowCardBusiness] = useState(true);
-  const [showCardMyEvents, setShowCardMyEvents] = useState(true);
   const [showCardSponsored, setShowCardSponsored] = useState(true);
   const [showVolunteer, setShowCardVolunteer] = useState(true);
 
@@ -385,8 +384,8 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 bg-white">
-      <div className="col-span-1 lg:col-span-3">
+    <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 bg-white">
+      <div className="col-span-1 lg:col-span-4">
         <div className="container py-2 mx-auto px-2 sm:px-4">
           <Carosellist
             scrollRef={scrollRef}
@@ -426,7 +425,7 @@ export default function EventsPage() {
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 mb-4">
             {activeCategory} Events
           </h1>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:col-span-3 gap-4 sm:gap-6">
             {EVENTS_BY_CATEGORY[activeCategory]?.map((e, idx) => (
               <EventCard key={idx} {...e} />
             ))}
@@ -435,7 +434,7 @@ export default function EventsPage() {
       </div>
 
       {/* Right Sidebar */}
-      <div className="col-span-1 px-2 sm:px-0 space-y-4">
+      <div className=" col-span-full lg:col-span-2 px-2 sm:px-0 space-y-4">
         <p className="text-gray-900 text-md sm:text-lg">Featured</p>
         {/* Sponsored Events */}
         {showCardSponsored && (

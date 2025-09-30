@@ -349,7 +349,7 @@ export function Business({ onBusinessClick }: BusinessProps) {
   return (
     <div className="w-full">
       <div className="grid grid-cols-6 bg-white ">
-        <div className="col-span-4">
+        <div className=" col-span-6 lg:col-span-4">
           <div className="container mx-auto py-3 ">
             <Caroselist
               scrollRef={scrollRef}
@@ -390,7 +390,7 @@ export function Business({ onBusinessClick }: BusinessProps) {
             </h1>
           </div>
 
-          <div className="grid  px-4  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pr-8 my-2">
+          <div className="grid  px-4  grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 pr-8 my-2">
             {filteredBusinesses.map((business) => (
               <Card
                 key={business.id}
@@ -431,13 +431,13 @@ export function Business({ onBusinessClick }: BusinessProps) {
             ))}
           </div>
         </div>
-        <div className="col-span-2 px-2 sm:px-0 space-y-4">
+        <div className="    col-span-full lg:col-span-2 px-2 sm:px-0 space-y-4">
           <p className="text-gray-900 text-md sm:text-lg mt-3">Featured</p>
           {/* Sponsored Events */}
           {showCardSponsored && (
             <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
               <div className="flex justify-between items-center p-3">
-                <p className="text-gray-600 text-md sm:text-lg">
+                <p className="text-gray-600 text-md sm:text-sm md:text-[16px] lg:text-lg">
                   Sponsored Products
                 </p>
                 <div className="gap-2 flex justify-between">
