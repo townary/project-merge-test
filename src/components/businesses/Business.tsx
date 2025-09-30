@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import  { useRef, useState } from "react";
 import {
   MapPin,
   Phone,
@@ -15,8 +15,6 @@ import { Badge } from "@/components/ui/badge";
 import Carosellist from "../carosellist";
 import { FiCalendar, FiHeart, FiX } from "react-icons/fi";
 import { SuggestedBusiness } from "./suggestedbusinesscard";
-import VolunteerOpportunities from "../events/volunteerOpportunities";
-import EventRotator from "../events/sponsoredEventsCards";
 import BusinessSponsoredProducts from "./sponsoredProductsCards";
 import VerticalList from "../verticalList";
 

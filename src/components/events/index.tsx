@@ -386,9 +386,7 @@ export default function EventsPage() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 bg-white">
-      {/* Left Main Section */}
       <div className="col-span-1 lg:col-span-3">
-        {/* Categories scroll bar */}
         <div className="container py-2 mx-auto px-2 sm:px-4">
           <Carosellist
             scrollRef={scrollRef}
@@ -399,7 +397,6 @@ export default function EventsPage() {
           />
         </div>
 
-        {/* Top filter options */}
         <div className="flex flex-wrap justify-'start mx-2 sm:mx-8 py-2 gap-2">
           {EVENTS_OPTIONS.map((option, idx) => (
             <button
@@ -425,7 +422,6 @@ export default function EventsPage() {
           ))}
         </div>
 
-        {/* Events grid */}
         <div className="mx-2 sm:mx-8 py-6 border-b border-gray-200">
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 mb-4">
             {activeCategory} Events
@@ -505,7 +501,6 @@ export default function EventsPage() {
             />
           </div>
         )}
-        {/* Businesses With Events */}
         {showCardBusiness && (
           <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
             <div className="flex items-center justify-between p-3">
