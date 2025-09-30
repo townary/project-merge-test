@@ -504,7 +504,7 @@ export default function EventsPage() {
         {showCardBusiness && (
           <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
             <div className="flex items-center justify-between p-3">
-              <p className="text-gray-600 text-sm sm:text-[16px]">
+              <p className="text-gray-600 text-md sm:text-lg">
                 Businesses With Events
               </p>
               <div className="gap-2 flex">
@@ -533,7 +533,7 @@ export default function EventsPage() {
         {showVolunteer && (
           <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
             <div className="flex items-center justify-between p-3">
-              <p className="text-gray-600 text-md sm:text-lg">
+              <p className="text-gray-600  sm:text-lg">
                 Volunteer Opportunities
               </p>
               <div className="gap-2 flex">

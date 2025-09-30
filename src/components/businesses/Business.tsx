@@ -12,12 +12,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Carosellist from "../carosellist";
 import { FiCalendar, FiHeart, FiX } from "react-icons/fi";
 import { SuggestedBusiness } from "./suggestedbusinesscard";
 import BusinessSponsoredProducts from "./sponsoredProductsCards";
 import VerticalList from "../verticalList";
-
+import Caroselist from "../carosellist";
 interface Business {
   id: string;
   name: string;
@@ -202,7 +201,6 @@ export function Business({ onBusinessClick }: BusinessProps) {
     null
   );
   const [showCardBusiness, setShowCardBusiness] = useState(true);
-  const [showCardMyEvents, setShowCardMyEvents] = useState(true);
   const [showCardSponsored, setShowCardSponsored] = useState(true);
   const [showVolunteer, setShowCardVolunteer] = useState(true);
   const [activeCategory, setActiveCategory] = useState("Local Businesses");
@@ -353,7 +351,7 @@ export function Business({ onBusinessClick }: BusinessProps) {
       <div className="grid grid-cols-6 bg-white ">
         <div className="col-span-4">
           <div className="container mx-auto py-3 ">
-            <Carosellist
+            <Caroselist
               scrollRef={scrollRef}
               navItems={navItems}
               scroll={scroll}
@@ -534,7 +532,8 @@ export function Business({ onBusinessClick }: BusinessProps) {
           {showVolunteer && (
             <div className="bg-[#F5FAFF] rounded-xl shadow-md border border-blue-200">
               <div className="flex items-center justify-between p-3">
-                <p className="text-gray-600 text-md sm:text-lg">Job Listings</p>
+                <p className="text-gray-600 text-md sm:text-lg">
+                  Job Listings</p>
                 <div className="gap-2 flex">
                   <Button
                     size="icon"

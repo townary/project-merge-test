@@ -2,7 +2,7 @@ import React from "react";
 import { Button } from "./ui/button";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-export default function Carosellist({
+export default function Caroselist({
   scrollRef,
   navItems,
   setActiveCategory,

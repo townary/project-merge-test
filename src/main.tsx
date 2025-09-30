@@ -17,7 +17,7 @@ import { BusinessDetail } from "./components/businesses/BusinessDetail";
 import { Button } from "./components/ui/button";
 import { Menu } from "lucide-react";
 import EventsPage from "./components/events";
-import { HeaderEvents } from "./components/events/eventsHeader";
+import { EventsbusinessHeaderCustomized } from "./components/eventsAndBusinessCustom";
 
 type SidebarState = "open" | "collapsed" | "closed";
 type CurrentPage = "news-feed" | "business" | "business-detail" | "events";
@@ -36,6 +36,8 @@ function MainLayout() {
     string | null
   >(null);
 
+  console.log(currentPage, "currentPage");
+
   const getSidebarWidth = () => {
     switch (sidebarState) {
       case "open":
@@ -47,27 +49,25 @@ function MainLayout() {
     }
   };
 
-  // Dynamic content margins based on sidebar state
   const getContentMargin = () => {
     switch (sidebarState) {
       case "open":
-        return "ml-12"; // 3rem when sidebar is fully open
+        return "ml-12"; 
       case "collapsed":
-        return "ml-6"; // 1.5rem when sidebar is collapsed
+        return "ml-6"; 
       case "closed":
-        return "ml-4"; // 1rem when sidebar is closed
+        return "ml-4";
     }
   };
 
-  // Dynamic gap between columns based on sidebar state
   const getColumnGap = () => {
     switch (sidebarState) {
       case "open":
-        return "gap-8"; // 2rem gap when sidebar is open
+        return "gap-8"; 
       case "collapsed":
-        return "gap-6"; // 1.5rem gap when sidebar is collapsed
+        return "gap-6";
       case "closed":
-        return "gap-4"; // 1rem gap when sidebar is closed
+        return "gap-4"; 
     }
   };
 
@@ -98,8 +98,11 @@ function MainLayout() {
         className="flex flex-col min-h-screen transition-all duration-300 antialiased"
         style={{ marginLeft: getSidebarWidth() }}
       >
-        {currentPage !== "events" ? <Header sidebarState={sidebarState} />:<HeaderEvents/>}
-
+        {currentPage === "events" || currentPage === "business" ? (
+          <EventsbusinessHeaderCustomized currentPage={currentPage} />
+        ) : (
+          <Header sidebarState={sidebarState} />
+        )}
         <main className="flex-1 px-4 py-8">
           {currentPage === "business-detail" ? (
             <div className="w-full">
