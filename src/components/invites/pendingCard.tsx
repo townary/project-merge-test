@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { FaRegHandPaper } from "react-icons/fa";
 import { LiaCheckSolid } from "react-icons/lia";
+import { Button } from "../ui/button";
 
 type CardProps = {
   user: any;
   index: any;
 };
 
-const PendingCard: React.FC<CardProps> = ({ user }) => {
+export const PendingCard: React.FC<CardProps> = ({ user }) => {
   const [nudged, setNudged] = useState(false);
 
   return (
@@ -28,12 +29,12 @@ const PendingCard: React.FC<CardProps> = ({ user }) => {
       {/* Action Buttons */}
       <div className="mt-4 flex space-x-2">
         {/* Nudge / Nudged Button */}
-        <button
+        <Button
           onClick={() => setNudged(!nudged)}
-          className={`flex items-center justify-center px-3 py-1 text-sm font-medium rounded border transition-colors ${
+          className={`flex items-center justify-center bg-white hover:bg-[#F5FAFE] hover:shadow px-3 py-1 text-sm font-medium rounded  ${
             nudged
-              ? "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-300"
-              : "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-300"
+              ? "  text-blue-700  hover:bg-opacity-100 "
+              : " text-blue-700  hover:bg-opacity-100 "
           }`}
         >
           {nudged ? (
@@ -47,12 +48,12 @@ const PendingCard: React.FC<CardProps> = ({ user }) => {
               <span>Nudge</span>
             </div>
           )}
-        </button>
+        </Button>
 
         {/* Withdraw Button */}
-        <button className="flex items-center justify-center px-3 py-1 text-sm font-medium text-blue-400 bg-gray-100 rounded border border-gray-200 hover:bg-gray-200 transition-colors">
+        <Button className="flex text-blue-600 items-center justify-center px-3 py-1 text-sm font-medium  bg-[#ffffff] rounded  hover:bg-[#F5FAFE] hover:shadow transition-colors">
           Withdraw
-        </button>
+        </Button>
       </div>
     </div>
   );
