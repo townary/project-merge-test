@@ -6,8 +6,6 @@ import { Button } from "../ui/button";
 const EventRotator = ({ events }: any) => {
   const [currentEventIndex, setCurrentEventIndex] = useState(0);
 
-
-
   const prevEvent = () => {
     setCurrentEventIndex((prevIndex) =>
       prevIndex === 0 ? events.length - 1 : prevIndex - 1
