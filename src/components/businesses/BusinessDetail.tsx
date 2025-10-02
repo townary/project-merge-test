@@ -392,7 +392,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
       {/* Tabs pill bar */}
       <div className="container mx-auto mt-5 px-4">
         <div className="flex justify-center w-full ">
-          <div className="grid  md:grid-cols-4 lg:grid-cols-8 items-center gap-1 lg:rounded-full bg-gray-100 px-3 py-2 w-full">
+          <div className="grid  md:grid-cols-4 lg:grid-cols-8 items-center gap-1 lg:rounded-full bg-white shadow-sm px-3 py-2 w-full">
             {navItems.map((item) => (
               <button
                 key={item}
