@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Search, Mic } from "lucide-react";
 import { useState } from "react";
 import { FilterSheet } from "./FilterSheet";
-import EventsPage from "./events";
+import EventsPage from "./businesses/events";
 
 
 export function EventsbusinessHeaderCustomized({ sidebarState = "open", currentPage }: any) {

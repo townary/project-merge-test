@@ -11,13 +11,13 @@ import {
   FiMail,
 } from "react-icons/fi";
 import ImageEvent from "@/assets/events/imageEvents.png";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 
 import EventRotator from "./sponsoredEventsCards";
 import BusinessesWithEvents from "./businessesWithActiveEvents";
 import { EllipsisIcon } from "lucide-react";
-import Carosellist from "../carosellist";
-import VerticalList from "../verticalList";
+import Carosellist from "../../carosellist";
+import VerticalList from "../../verticalList";
 
 export default function EventsPage() {
   const [activeCategory, setActiveCategory] = useState("Upcoming");

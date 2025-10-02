@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FiPlus } from "react-icons/fi";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import { Search } from "lucide-react";
 import InviteCard from "./InvideCard";
 import { PendingCard } from "./pendingCard";

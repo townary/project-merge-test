@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaRegHandPaper } from "react-icons/fa";
 import { LiaCheckSolid } from "react-icons/lia";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 
 type CardProps = {
   user: any;

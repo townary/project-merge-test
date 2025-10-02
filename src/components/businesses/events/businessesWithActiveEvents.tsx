@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const BusinessesWithEvents = ({

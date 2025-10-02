@@ -1,7 +1,7 @@
 // EventRotator.jsx
 import React, { useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiMapPin } from "react-icons/fi";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 
 const EventRotator = ({ events }: any) => {
   const [currentEventIndex, setCurrentEventIndex] = useState(0);

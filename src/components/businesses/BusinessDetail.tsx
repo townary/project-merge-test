@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import BusinessJobsTab from "@/components/jobs/BusinessJobsTab";
-import type { Job } from "@/components/jobs/types";
-import { JOB_TYPES } from "@/components/jobs/types";
+import BusinessJobsTab from "@/components/businesses/jobs/BusinessJobsTab";
+import type { Job } from "@/components/businesses/jobs/types";
+import { JOB_TYPES } from "@/components/businesses/jobs/types";
 
 import {
   Heart,
@@ -26,7 +26,10 @@ import { BusinessPost } from "./BusinessPost";
 import { BusinessNews } from "./BusinessNews";
 import { FiMapPin, FiCalendar, FiClock, FiLock } from "react-icons/fi";
 import eventDp from "@/assets/EventDp.png";
-import InviteFriends from "../invites";
+import InviteFriends from "../Auth/invites";
+import { FaStar } from "react-icons/fa";
+import OverviewCard from "./overview";
+import ReviewCard from "./reviewCard";
 
 interface BusinessDetailProps {
   businessId?: string;
@@ -312,78 +315,79 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
   return (
     <div className="min-h-screen bg-[#f7f8fa]">
       {/* Cover with inline logo + title chip */}
- <div className="relative">
-  {/* Banner */}
-  <img
-    src={mockBusiness.bannerImage}
-    alt=""
-    className="h-64 w-full rounded-2xl object-cover"
-  />
+      <div className="relative">
+        {/* Banner */}
+        <img
+          src={mockBusiness.bannerImage}
+          alt=""
+          className="h-64 w-full rounded-2xl object-cover"
+        />
 
-  {/* Dark overlay */}
-  <div className="absolute inset-0 bg-black/40 rounded-2xl"></div>
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-black/40 rounded-2xl"></div>
 
-  {/* Business Name */}
-  <div className="absolute left-28 sm:left-32 bottom-4 z-10">
-    <span className="rounded-md px-3 py-1 text-lg sm:text-2xl font-bold text-white drop-shadow-lg">
-      {mockBusiness.name}
-    </span>
-  </div>
+        {/* Business Name */}
+        <div className="absolute left-28 sm:left-32 bottom-4 z-10">
+          <span className="rounded-md px-3 py-1 text-lg sm:text-2xl font-bold text-white drop-shadow-lg">
+            {mockBusiness.name}
+          </span>
+        </div>
 
-  {/* Profile Image (half inside/outside) */}
-  <div className="absolute left-4 sm:left-6 bottom-0 translate-y-1/2 z-20">
-    <img
-      src={eventDp}
-      alt=""
-      className="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 rounded-xl border-4 border-white object-cover shadow-md"
-    />
-  </div>
-</div>
+        {/* Profile Image (half inside/outside) */}
+        <div className="absolute left-4 sm:left-6 bottom-0 translate-y-1/2 z-20">
+          <img
+            src={eventDp}
+            alt=""
+            className="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 rounded-xl border-4 border-white object-cover shadow-md"
+          />
+        </div>
+      </div>
 
-{/* Content below banner */}
-<div className="container mx-auto mt-14 px-4">
-  <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-    <div className="flex flex-wrap items-center gap-2 text-sm text-gray-700">
-      <span className="inline-flex items-center">🍽️ {mockBusiness.category}</span>
-      <span className="hidden sm:inline">•</span>
-      <span>{mockBusiness.cuisine}</span>
-      <span className="hidden sm:inline">•</span>
-      <span className="inline-flex items-center gap-1 text-green-600">
-        <span className="inline-block h-2 w-2 rounded-full bg-green-600" />
-        {mockBusiness.status}
-      </span>
-      <span className="hidden sm:inline">•</span>
-      <span className="font-medium">{mockBusiness.rating}</span>
-      <span className="text-yellow-500">★★★★★</span>
-      <a href="#" className="underline">
-        {mockBusiness.reviewCount} reviews
-      </a>
-    </div>
+      {/* Content below banner */}
+      <div className="container mx-auto mt-14 px-4">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-gray-700">
+            <span className="inline-flex items-center">
+              🍽️ {mockBusiness.category}
+            </span>
+            <span className="hidden sm:inline">•</span>
+            <span>{mockBusiness.cuisine}</span>
+            <span className="hidden sm:inline">•</span>
+            <span className="inline-flex items-center gap-1 text-green-600">
+              <span className="inline-block h-2 w-2 rounded-full bg-green-600" />
+              {mockBusiness.status}
+            </span>
+            <span className="hidden sm:inline">•</span>
+            <span className="font-medium">{mockBusiness.rating}</span>
+            <span className="text-yellow-500">★★★★★</span>
+            <a href="#" className="underline">
+              {mockBusiness.reviewCount} reviews
+            </a>
+          </div>
 
-    {/* Action Buttons */}
-    <div className="flex flex-wrap gap-2">
-      <button
-        onClick={handleFollow}
-        className="flex h-10 items-center gap-1 rounded-md bg-blue-600 px-4 text-sm font-semibold text-white"
-      >
-        <Plus size={14} /> {isFollowing ? "Following" : "Follow"}
-      </button>
+          {/* Action Buttons */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={handleFollow}
+              className="flex h-10 items-center gap-1 rounded-md bg-blue-600 px-4 text-sm font-semibold text-white"
+            >
+              <Plus size={14} /> {isFollowing ? "Following" : "Follow"}
+            </button>
 
-      <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
-        <MessageCircle size={18} className="text-purple-500" /> Chat
-      </button>
+            <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
+              <MessageCircle size={18} className="text-purple-500" /> Chat
+            </button>
 
-      <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
-        <Phone size={18} /> Call
-      </button>
+            <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
+              <Phone size={18} /> Call
+            </button>
 
-      <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
-        <Share2 size={18} /> Share
-      </button>
-    </div>
-  </div>
-</div>
-
+            <button className="flex h-10 items-center gap-1 rounded-md border border-blue-600 bg-white px-4 text-sm font-semibold text-blue-600">
+              <Share2 size={18} /> Share
+            </button>
+          </div>
+        </div>
+      </div>
 
       {/* Tabs pill bar */}
       <div className="container mx-auto mt-5 px-4">
@@ -414,10 +418,13 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
             <BusinessNews businessId={businessId} />
           </div>
         ) : (
-          // 2-column layout for other tabs
-          <div className="grid grid-cols-1 lg:grid-cols-full gap-8">
-            {/* Left Column - Tab Content */}
-            <div className="lg:col-span-1 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Left Column */}
+            <div
+              className={`space-y-6 ${
+                activeTab === "Home" ? "lg:col-span-1" : "lg:col-span-full"
+              }`}
+            >
               {activeTab === "Home" && (
                 <>
                   {mockPosts.map((post, index) => (
@@ -431,6 +438,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                   ))}
                 </>
               )}
+
               {activeTab === "Events" && (
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
@@ -440,6 +448,7 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                   </div>
                 </div>
               )}
+
               {activeTab === "Jobs" && (
                 <BusinessJobsTab
                   businessId={businessId || "1"}
@@ -447,167 +456,126 @@ export function BusinessDetail({ businessId, onBack }: BusinessDetailProps) {
                 />
               )}
 
-                {activeTab === "Invite" && (
-                <InviteFriends
-                />
-              )}
+              {activeTab === "Invite" && <InviteFriends />}
             </div>
-          
 
-            {/* <div className="space-y-4 sticky top-20">
-              <Card>
-                <CardHeader>
-                  <CardTitle>About</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-700 mb-4">{mockBusiness.about}</p>
-                  <Button variant="link" className="p-0 h-auto text-blue-600">
-                    Read More
-                  </Button>
-                </CardContent>
-              </Card>
+            {activeTab === "Home" && (
+              <div className="flex flex-col gap-3">
+                <Card>
+                  <OverviewCard />
+                </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Additional information</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-gray-500 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-900">Address</p>
-                      <p className="text-gray-600">{mockBusiness.address}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-gray-500 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        Hours of operation
-                      </p>
-                      <p className="text-gray-600">{mockBusiness.hours}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-gray-500 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-900">Email</p>
-                      <p className="text-gray-600">{mockBusiness.email}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <ChefHat className="w-5 h-5 text-gray-500 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-900">Cuisines</p>
-                      <p className="text-gray-600">{mockBusiness.cuisines}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <List className="w-5 h-5 text-gray-500 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-900">Menu</p>
-                      <div className="mt-2 relative">
-                        <img
-                          src={mockBusiness.menu.image}
-                          alt="Menu preview"
-                          className="w-full h-32 object-cover rounded-lg"
-                        />
-                        <Button className="absolute inset-0 m-auto w-fit h-fit">
-                          View Menu
-                        </Button>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-blue-500">About</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {/* Address */}
+                    <div className="flex items-start gap-3 ">
+                      <MapPin className="w-5 h-5 text-blue-500 mt-2" />
+                      <div>
+                        <p className="font-medium text-blue-500">Address</p>
+                        <p className="text-gray-600">{mockBusiness.address}</p>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-start gap-3">
-                    <Share2 className="w-5 h-5 text-gray-500 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-900">Socials</p>
-                      <div className="flex gap-2 mt-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-8 h-8 p-0 bg-blue-600 text-white border-blue-600"
-                        >
-                          f
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-8 h-8 p-0 bg-gradient-to-r from-pink-500 to-orange-500 text-white border-pink-500"
-                        >
-                          📷
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-8 h-8 p-0 bg-black text-white border-black"
-                        >
-                          X
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>Reviews</CardTitle>
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold">
-                        {mockBusiness.rating}
-                      </span>
-                      {renderStars(mockBusiness.rating)}
-                      <span className="text-blue-600 underline cursor-pointer">
-                        {mockBusiness.reviewCount} reviews
-                      </span>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
+                    {/* Hours */}
                     <div className="flex items-start gap-3">
-                      <Avatar className="w-10 h-10">
-                        <AvatarImage src={mockReview.author.avatar} />
-                        <AvatarFallback>
-                          {mockReview.author.name[0]}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="font-semibold text-gray-900">
-                            {mockReview.author.name}
-                          </span>
-                          <span className="text-sm text-gray-500">
-                            {mockReview.author.timeAgo} •{" "}
-                            {mockReview.author.translation}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1 mb-2">
-                          {renderStars(mockReview.rating)}
-                          <span className="font-semibold">
-                            {mockReview.rating}
-                          </span>
-                        </div>
-                        <p className="text-gray-700">{mockReview.content}</p>
+                      <Clock className="w-5 h-5 text-blue-500 mt-2" />
+                      <div>
+                        <p className="font-medium text-blue-500">
+                          Hours of operation
+                        </p>
+                        <p className="text-gray-600">{mockBusiness.hours}</p>
                       </div>
                     </div>
-                  </div>
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto text-blue-600 mt-4"
-                  >
-                    All reviews
-                  </Button>
-                </CardContent>
-              </Card>
-            </div> */}
+
+                    {/* Email */}
+                    <div className="flex items-start gap-3">
+                      <Mail className="w-5 h-5 text-blue-500 mt-2" />
+                      <div>
+                        <p className="font-medium text-blue-500">Email</p>
+                        <p className="text-gray-600">{mockBusiness.email}</p>
+                      </div>
+                    </div>
+
+                    {/* Cuisines */}
+                    <div className="flex items-start gap-3">
+                      <ChefHat className="w-5 h-5 text-blue-500 mt-2" />
+                      <div>
+                        <p className="font-medium text-blue-500">Cuisines</p>
+                        <p className="text-gray-600">{mockBusiness.cuisines}</p>
+                      </div>
+                    </div>
+
+                    {/* Menu */}
+                    <div className="flex items-start gap-3">
+                      <List className="w-5 h-5 text-blue-500 mt-2" />
+                      <div className="w-full">
+                        <p className="font-medium text-blue-500">Menu</p>
+                        <div className="mt-2 relative">
+                          <img
+                            src={mockBusiness.menu.image}
+                            alt="Menu preview"
+                            className="w-full h-32 object-cover rounded-lg"
+                          />
+                          <Button className="absolute inset-0 m-auto w-fit h-fit bg-gray-500">
+                            View Menu
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Socials */}
+                    <div className="flex items-start gap-3">
+                      <Share2 className="w-5 h-5 text-blue-500 mt-2" />
+                      <div>
+                        <p className="font-medium text-blue-500">Socials</p>
+                        <div className="flex gap-2 mt-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-8 h-8 p-0 bg-blue-600 text-white border-blue-600"
+                          >
+                            f
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-8 h-8 p-0 bg-gradient-to-r from-pink-500 to-orange-500 text-white border-pink-500"
+                          >
+                            📷
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-8 h-8 p-0 bg-black text-white border-black"
+                          >
+                            X
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <ReviewCard
+                    avgRating={4.6}
+                    totalReviews={698}
+                    user={{
+                      name: "Tamryn Wright",
+                      avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                      time: "20w",
+                      translation: "Translation",
+                      rating: 5,
+                      review:
+                        "My wife and I hadn't been to The Wine Bistro in several years. The food, cocktails and service were excellent on a busy restaurant week Wednesday. We will be back soon!",
+                    }}
+                  />{" "}
+                </Card>
+              </div>
+            )}
           </div>
         )}
       </div>

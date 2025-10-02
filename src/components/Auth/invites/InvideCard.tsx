@@ -1,5 +1,5 @@
 import { FiPlus } from "react-icons/fi";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 
 export default function InviteCard({ index, user, invited, onInvite }: any) {
   return (

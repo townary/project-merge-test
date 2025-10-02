@@ -16,7 +16,7 @@ import { Business } from "./components/businesses/Business";
 import { BusinessDetail } from "./components/businesses/BusinessDetail";
 import { Button } from "./components/ui/button";
 import { Menu } from "lucide-react";
-import EventsPage from "./components/events";
+import EventsPage from "./components/businesses/events";
 import { EventsbusinessHeaderCustomized } from "./components/eventsAndBusinessCustom";
 
 type SidebarState = "open" | "collapsed" | "closed";
